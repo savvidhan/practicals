@@ -1,1301 +1,1238 @@
-# Blockchain Fundamentals – Practical Viva Questions and Answers
+# Embedded Systems Lab (7IT06)
 
-**Subject:** Blockchain Fundamentals (7IT08)  
-**Course:** B.E. Information Technology  
-**University:** SGBAU
+## Quick Practical Exam Revision -- Practicals 1 to 8
 
----
+**Purpose:** Quick revision of viva questions and simple explanations of
+the programs used in the practicals.
 
-## Table of Contents
+> **How to revise:** First read the "Program in simple words" section
+> for each practical. Then revise the viva questions. Practical 1 has no
+> source code in the supplied manual; its revision is focused on the
+> Arduino board, IDE and connections. Practical 7 and 8 are based on the
+> code/text supplied in the conversation.
 
-1. [Practical 1 – SHA-256 Hashing and Digital Signature](#practical-1--sha-256-hashing-and-digital-signature)
-2. [Practical 2 – Blockchain of Blocks](#practical-2--blockchain-of-blocks)
-3. [Practical 3 – Simple Storage Smart Contract](#practical-3--simple-storage-smart-contract)
-4. [Practical 4 – ERC-20 Token Development](#practical-4--erc-20-token-development)
-5. [Practical 5 – Web3 Application Using Web3.js](#practical-5--web3-application-using-web3js)
-6. [Practical 6 – Web3 DApp with MetaMask](#practical-6--web3-dapp-with-metamask)
-7. [Practical 7 – Hyperledger Fabric Architecture](#practical-7--hyperledger-fabric-architecture)
-8. [Practical 8 – Emerging Blockchain Platform (Kadena)](#practical-8--emerging-blockchain-platform-kadena)
+------------------------------------------------------------------------
 
----
+# PART A -- VIVA QUESTIONS AND ANSWERS
 
-# Practical 1 – SHA-256 Hashing and Digital Signature
+## Practical 1 -- Arduino Uno, Sensors and Arduino IDE
 
-### Basic Concepts
+**Title:** Demonstration of Arduino Uno Development Board, Various
+Sensors, and Installation of Arduino IDE Software.
 
-**Q1. What is Blockchain?**
+1.  **What is Arduino Uno?**\
+    Arduino Uno is a microcontroller development board based on the
+    ATmega328P.
 
-Blockchain is a distributed digital ledger that stores transactions in blocks linked together using cryptographic hashes.
+2.  **Which microcontroller is used in Arduino Uno?**\
+    ATmega328P.
 
-**Q2. What is SHA-256?**
+3.  **How many digital I/O pins are available on Arduino Uno?**\
+    14 digital I/O pins, numbered 0 to 13.
 
-SHA-256 stands for Secure Hash Algorithm 256-bit. It is a cryptographic hash function that generates a fixed 256-bit hash value.
+4.  **How many analog input pins are available?**\
+    Six analog input pins, A0 to A5.
 
-**Q3. What is the output size of SHA-256?**
+5.  **What is Arduino IDE?**\
+    Arduino IDE is software used to write, compile and upload programs
+    to Arduino boards.
 
-It produces a 256-bit (32-byte) hash, represented by 64 hexadecimal characters.
+6.  **What is the function of the USB cable?**\
+    It connects Arduino to the computer for programming and USB power.
 
-**Q4. What is a hash function?**
+7.  **What is an LED?**\
+    LED stands for Light Emitting Diode. It is an output device that
+    produces light when current flows through it in the correct
+    direction.
 
-A hash function converts input data of any size into a fixed-size output called a hash.
+8.  **Why is a 220-ohm resistor used with an LED?**\
+    It limits current and helps protect the LED.
 
-**Q5. What are the characteristics of SHA-256?**
+9.  **What is DHT11?**\
+    DHT11 is a sensor used to measure temperature and humidity.
 
-1. Fixed-size output.
-2. Deterministic.
-3. Fast computation.
-4. Preimage resistance.
-5. Collision resistance.
-6. Avalanche effect.
+10. **What is an OLED display?**\
+    OLED stands for Organic Light Emitting Diode. It is a display
+    technology in which pixels produce their own light.
 
-**Q6. What is a deterministic hash function?**
+11. **What is I2C?**\
+    I2C is a serial communication protocol that uses SDA and SCL lines.
 
-A deterministic hash function always produces the same output for the same input.
+12. **Which Arduino Uno pins are used for I2C?**\
+    A4 is SDA and A5 is SCL.
 
-**Q7. What is the Avalanche Effect?**
+13. **What is the function of the microcontroller?**\
+    It executes the program and controls the connected input and output
+    devices.
 
-A small change in the input produces a significantly different hash output.
+14. **What is the purpose of selecting Board and Port in Arduino IDE?**\
+    The Board setting selects the target Arduino model, and the Port
+    setting selects the connected device's communication port.
 
-**Q8. What is Preimage Resistance?**
+15. **What is the difference between an input and an output device?**\
+    An input device provides information to the controller; an output
+    device receives control signals from the controller.
 
-It is computationally infeasible to find the original input from its hash.
+## Practical 2 -- Display "Hello" on Serial Monitor
 
-**Q9. What is Collision Resistance?**
+**Title:** Write and Upload a Simple Program Using C Language on Arduino
+Uno Board to Display "Hello" over the Serial Monitor.
 
-It is computationally difficult to find two different inputs that produce the same hash.
+1.  **What is serial communication?**\
+    It is a method of transferring data one bit at a time between
+    devices.
 
-**Q10. Can we convert a hash back into the original message?**
+2.  **What is the Serial Monitor?**\
+    It is an Arduino IDE window used to send data to and receive data
+    from the Arduino through serial communication.
 
-No. Cryptographic hashing is designed to be a one-way process.
+3.  **Which function initializes serial communication?**\
+    `Serial.begin()`.
 
-**Q11. What is the difference between Encryption and Hashing?**
+4.  **What does `Serial.begin(9600)` mean?**\
+    It starts serial communication at a baud rate of 9600.
 
-- Encryption is reversible using the appropriate decryption key.
-- Hashing is a one-way process and is not designed to be reversed.
+5.  **What is baud rate?**\
+    Baud rate is the signaling rate used for serial communication. In
+    this practical, it is set to 9600.
 
-**Q12. What are the applications of SHA-256?**
+6.  **What is the purpose of `Serial.println()`?**\
+    It prints data on the Serial Monitor and moves the cursor to the
+    next line.
 
-1. Blockchain security.
-2. Data integrity verification.
-3. Digital signatures.
-4. Password storage systems (as part of suitable password-hashing schemes).
+7.  **What is the purpose of `delay(1000)`?**\
+    It pauses program execution for 1000 milliseconds, or one second.
 
-### Digital Signature
+8.  **What is the `setup()` function?**\
+    It runs once when the Arduino starts or resets.
 
-**Q13. What is a Digital Signature?**
+9.  **What is the `loop()` function?**\
+    It runs repeatedly after `setup()` finishes.
 
-A digital signature is a cryptographic technique used to verify the authenticity and integrity of a digital message or document.
+10. **How often is "Hello" displayed?**\
+    Approximately once every second.
 
-**Q14. What are the two keys used in a digital signature?**
+11. **What happens if the Serial Monitor baud rate does not match the
+    program?**\
+    The received text may appear as unreadable or incorrect characters.
 
-1. Private Key.
-2. Public Key.
+12. **How do you open the Serial Monitor?**\
+    Select Tools \> Serial Monitor or press Ctrl + Shift + M.
 
-**Q15. What is a Private Key?**
+## Practical 3 -- LED Blinking
 
-A private key is a secret cryptographic key used to create a digital signature.
+**Title:** Write and upload a basic LED blinking program using the C
+language on an Arduino Uno board.
 
-**Q16. What is a Public Key?**
+1.  **What is an LED?**\
+    LED stands for Light Emitting Diode. It emits light when current
+    flows through it in the correct direction.
 
-A public key is shared with others and used to verify a digital signature.
+2.  **Which pin is used for the LED in this practical?**\
+    Digital pin 13.
 
-**Q17. Which key is used for signing?**
+3.  **What is GPIO?**\
+    GPIO stands for General Purpose Input/Output. These pins can be
+    configured as digital inputs or outputs.
 
-The private key.
+4.  **What is the purpose of `pinMode()`?**\
+    It configures a pin as INPUT or OUTPUT.
 
-**Q18. Which key is used for verification?**
+5.  **What does `pinMode(13, OUTPUT)` do?**\
+    It configures digital pin 13 as an output pin.
 
-The corresponding public key.
+6.  **What does `digitalWrite(13, HIGH)` do?**\
+    It sets pin 13 HIGH, turning the connected LED ON.
 
-**Q19. What happens if a signed message is modified?**
+7.  **What does `digitalWrite(13, LOW)` do?**\
+    It sets pin 13 LOW, turning the connected LED OFF.
 
-Signature verification fails because the message content has changed.
+8.  **What is the purpose of `delay(1000)`?**\
+    It pauses the program for one second.
 
-**Q20. What is ECDSA?**
+9.  **Why is a 220-ohm resistor used?**\
+    It limits current through the LED.
 
-ECDSA stands for Elliptic Curve Digital Signature Algorithm. It is used to create and verify digital signatures.
+10. **What is the time period of one complete ON-OFF cycle in this
+    program?**\
+    Two seconds: one second ON and one second OFF.
 
-**Q21. Which elliptic curve is used in this practical?**
+11. **What happens if the delay is changed to 500 milliseconds?**\
+    The LED changes state every half-second and blinks faster.
 
-SECP256k1.
+12. **Why is the `loop()` function used?**\
+    It repeatedly executes the instructions, making the LED blink
+    continuously.
 
-**Q22. Which cryptographic library is used for digital signatures in Python?**
+## Practical 4 -- Push Button Interfacing with LED
 
-The `ecdsa` library.
+**Title:** Write and upload a basic C language code on an Arduino Uno
+board for interfacing Push Button with LED.
 
-**Q23. Which Python library is used for SHA-256?**
+1.  **What is a push button?**\
+    It is a digital input device used to provide a HIGH or LOW signal to
+    the Arduino.
 
-The built-in `hashlib` library.
+2.  **Which pin is connected to the push button?**\
+    Digital pin 2.
 
-### Python Program
+3.  **Which pin is connected to the LED?**\
+    Digital pin 13.
 
-**Q24. What is hashlib?**
+4.  **What is `buttonState`?**\
+    It is a variable that stores the current state read from the push
+    button.
 
-`hashlib` is a built-in Python library that provides cryptographic hash algorithms such as SHA-256.
+5.  **What does `digitalRead()` do?**\
+    It reads the digital state of an input pin.
 
-**Q25. What is the use of `hashlib.sha256()`?**
+6.  **What does `digitalRead(buttonPin)` return?**\
+    It reads either HIGH or LOW from the specified digital pin.
 
-It creates a SHA-256 hash object.
+7.  **What is the purpose of `if-else`?**\
+    It allows the program to choose between two actions based on a
+    condition.
 
-**Q26. What is the use of `update()`?**
+8.  **What happens when the button is pressed in this circuit?**\
+    The input reads HIGH and the LED turns ON.
 
-It provides input data to the hash object.
+9.  **What happens when the button is released?**\
+    The input reads LOW and the LED turns OFF.
 
-**Q27. What is the use of `hexdigest()`?**
+10. **What is a pull-down resistor?**\
+    It keeps an input pin at a defined LOW level when the button is not
+    pressed.
 
-It returns the hash value in hexadecimal format.
+11. **Why is a 10k-ohm resistor connected between pin 2 and GND?**\
+    It acts as a pull-down resistor and prevents the input from
+    floating.
 
-**Q28. Why do we use `encode('utf-8')`?**
+12. **Why is a 220-ohm resistor used with the LED?**\
+    It limits current through the LED.
 
-Hash functions process bytes, so the string must be converted into bytes before hashing.
+13. **What is the difference between `digitalRead()` and
+    `digitalWrite()`?**\
+    `digitalRead()` reads a digital input; `digitalWrite()` sets a
+    digital output HIGH or LOW.
 
-**Q29. What is the use of `SigningKey.generate()`?**
+## Practical 5 -- OLED Display with Sensor Data
 
-It generates a new private key.
+**Title:** Demonstrate OLED Display with Arduino Uno for Text and Sensor
+Data Visualization.
 
-**Q30. What is the use of `get_verifying_key()`?**
+1.  **What is OLED?**\
+    OLED stands for Organic Light Emitting Diode. It is a self-lighting
+    display technology.
 
-It obtains the public verification key corresponding to the private key.
+2.  **Which OLED driver is used in this practical?**\
+    SSD1306.
 
-**Q31. What is the use of `sign()`?**
+3.  **What is the display resolution?**\
+    128 × 64 pixels.
 
-It creates a digital signature using the private key.
+4.  **What is I2C?**\
+    I2C is a serial communication protocol using SDA and SCL lines.
 
-**Q32. What is the use of `verify()`?**
+5.  **Which Arduino Uno pins are used for I2C?**\
+    SDA = A4 and SCL = A5.
 
-It checks whether the signature is valid for the given message using the public key.
+6.  **Which libraries are used in the program?**\
+    `Wire.h`, `Adafruit_GFX.h`, `Adafruit_SSD1306.h` and `DHT.h`.
 
-**Q33. Why does the signature change every time the program runs?**
+7.  **What is the purpose of `Wire.h`?**\
+    It provides I2C communication support.
 
-Because a new random key pair is generated each time the program executes.
+8.  **What is the purpose of `Adafruit_GFX.h`?**\
+    It provides graphics and text functions for displays.
 
-**Q34. What is the purpose of this practical?**
+9.  **What is the purpose of `Adafruit_SSD1306.h`?**\
+    It provides functions to control an SSD1306 OLED display.
 
-To understand SHA-256 hashing, the avalanche effect and digital signature generation and verification.
+10. **What is the purpose of `DHT.h`?**\
+    It provides functions to communicate with DHT-series sensors.
 
----
+11. **Which pin is connected to the DHT11 data line?**\
+    Digital pin 2.
 
-# Practical 2 – Blockchain of Blocks
+12. **What does `dht.readTemperature()` do?**\
+    It reads the temperature from the DHT11 sensor in Celsius by
+    default.
 
-### Basic Concepts
+13. **What does `dht.readHumidity()` do?**\
+    It reads the relative humidity from the DHT11 sensor.
 
-**Q1. What is a Blockchain?**
+14. **What does `display.clearDisplay()` do?**\
+    It clears the display buffer before new content is drawn.
 
-Blockchain is a growing list of records called blocks, which are linked using cryptographic hashes.
+15. **What does `display.display()` do?**\
+    It sends the buffered content to the physical OLED screen.
 
-**Q2. What is a Block?**
+16. **What is the I2C address used in this program?**\
+    `0x3C`.
 
-A block is a data structure that stores information, the previous block's hash and its own hash.
+17. **How frequently are the readings refreshed in the code?**\
+    Every two seconds.
 
-**Q3. What is a Genesis Block?**
+18. **Can a potentiometer be used as an alternative sensor according to
+    the manual?**\
+    Yes, the manual lists a potentiometer as an alternative analog
+    sensor. However, the supplied program specifically reads a DHT11
+    sensor.
 
-The Genesis Block is the first block of a blockchain. It has no previous block.
+## Practical 6 -- NTC Thermistor and RG1602A LCD
 
-**Q4. What is the previous hash?**
+**Title:** Temperature Measurement and Display Using 4-Pin NTC
+Thermistor Temperature Sensor Module and Arduino UNO with RG1602A LCD
+Display.
 
-It is the hash value of the block immediately before the current block.
+1.  **What is a thermistor?**\
+    A thermistor is a resistor whose resistance changes with
+    temperature.
 
-**Q5. Why is the previous hash important?**
+2.  **What is NTC?**\
+    NTC stands for Negative Temperature Coefficient.
 
-It connects blocks together and helps detect changes in earlier blocks.
+3.  **How does an NTC thermistor behave when temperature increases?**\
+    Its resistance decreases.
 
-**Q6. What happens if data in a block is modified?**
+4.  **Which Arduino analog pin is used for the thermistor output?**\
+    A0.
 
-The block's hash changes, which breaks its connection with subsequent blocks.
+5.  **What is RG1602A?**\
+    It is a 16-column by 2-row character LCD display.
 
-**Q7. What is the purpose of SHA-256 in blockchain?**
+6.  **Which library is used to control the LCD?**\
+    `LiquidCrystal.h`.
 
-It generates a unique hash representation of block contents.
+7.  **What does `LiquidCrystal lcd(12, 11, 5, 4, 3, 2)` mean?**\
+    It creates an LCD object and assigns the RS, EN, D4, D5, D6 and D7
+    pins respectively.
 
-**Q8. What are the important characteristics of blockchain?**
+8.  **What does `lcd.begin(16, 2)` do?**\
+    It initializes the LCD as a 16-column, 2-row display.
 
-1. Immutable.
-2. Distributed.
-3. Persistent.
-4. Tamper-evident.
+9.  **What is the purpose of `analogRead(A0)`?**\
+    It reads the analog value from pin A0.
 
-**Q9. What is Immutability?**
+10. **What is the range of Arduino Uno's 10-bit analog reading?**\
+    0 to 1023.
 
-Immutability means that recorded data cannot be easily changed without detection.
+11. **Why are multiple analog samples taken?**\
+    To calculate an average reading and reduce the effect of small
+    fluctuations.
 
-**Q10. What is a Distributed Ledger?**
+12. **What is the purpose of `samples = 5`?**\
+    It specifies that five analog readings are taken for averaging.
 
-A distributed ledger is a database shared and maintained across multiple network participants.
+13. **What is the purpose of the series resistor?**\
+    It forms a voltage divider with the thermistor so the analog voltage
+    can be measured.
 
-**Q11. Is blockchain limited to financial transactions?**
+14. **What is the Beta coefficient?**\
+    It is a thermistor parameter used in the resistance-temperature
+    calculation.
 
-No. Blockchain can store different types of data.
+15. **What does `log()` do in the calculation?**\
+    It calculates the natural logarithm.
 
-### Python Program
+16. **What does `lcd.setCursor()` do?**\
+    It sets the position where the next text will be printed.
 
-**Q12. Which Python library is used in this practical?**
+17. **What does `lcd.print(steinhart, 1)` do?**\
+    It displays the temperature value with one digit after the decimal
+    point.
 
-The `hashlib` library.
+18. **What does `lcd.clear()` do?**\
+    It clears the LCD display.
 
-**Q13. Do we need to install hashlib separately?**
+19. **What is the purpose of the potentiometer on the LCD?**\
+    It adjusts the LCD contrast.
 
-No. It is included in Python's standard library.
+20. **How often does the program refresh the display?**\
+    Approximately every one second.
 
-**Q14. Why do we create a Block class?**
+## Practical 7 -- Semaphore for Serial Monitor Access Control
 
-To represent each block and store its index, data, previous hash and current hash.
+**Title:** Demonstration of Semaphore for Serial Monitor Access Control
+using Arduino.
 
-**Q15. What information is stored in each block in this practical?**
+1.  **What is a semaphore?**\
+    A semaphore is a synchronization mechanism used to control access to
+    shared resources.
 
-1. Index.
-2. Data.
-3. Previous Hash.
-4. Block Hash.
+2.  **Why is a semaphore used?**\
+    It helps coordinate tasks and prevent conflicting access to shared
+    resources.
 
-**Q16. Why is the previous hash of the Genesis Block set to "0"?**
+3.  **What is a binary semaphore?**\
+    A semaphore that has two possible states or values: available (1)
+    and unavailable (0).
 
-Because the Genesis Block is the first block and has no previous block.
+4.  **What is a counting semaphore?**\
+    A semaphore that can maintain a count of available resources.
 
-**Q17. What is the use of `calculate_hash()`?**
+5.  **What is FreeRTOS?**\
+    FreeRTOS is a real-time operating system kernel used to run and
+    manage tasks on microcontrollers.
 
-It calculates the SHA-256 hash of the block's contents.
+6.  **What is a task?**\
+    A task is an independently scheduled unit of execution managed by
+    the operating system.
 
-**Q18. What is the use of `self` in Python?**
+7.  **What is mutual exclusion?**\
+    It means only one task at a time is allowed to access a shared
+    resource.
 
-`self` refers to the current object of the class.
+8.  **What is a race condition?**\
+    It is a situation where the result depends on the unpredictable
+    timing or order of concurrent operations.
 
-**Q19. What is the use of `__init__()`?**
+9.  **What is a critical section?**\
+    It is a part of a program that accesses a shared resource and must
+    be protected from conflicting access.
 
-It is a constructor method that initializes the object's attributes.
+10. **What does `xSemaphoreCreateBinary()` do?**\
+    It creates a binary semaphore.
 
-**Q20. Why do we use `blockchain[-1].hash`?**
+11. **Why is `xSemaphoreGive()` used after creating the semaphore in
+    this program?**\
+    A newly created binary semaphore is initially empty, so
+    `xSemaphoreGive()` makes it available to the first task.
 
-It accesses the hash of the last block in the blockchain list.
+12. **What does `xSemaphoreTake()` do?**\
+    It attempts to take the semaphore. If it is unavailable, the task
+    waits according to the specified timeout.
 
-**Q21. How is Block 1 connected to the Genesis Block?**
+13. **What does `portMAX_DELAY` mean here?**\
+    It means the task can wait indefinitely for the semaphore to become
+    available.
 
-Block 1 stores the hash of the Genesis Block as its previous hash.
+14. **What does `xTaskCreate()` do?**\
+    It creates a task and adds it to the FreeRTOS scheduler.
 
-**Q22. How is Block 2 connected to Block 1?**
+15. **What does `vTaskDelay()` do?**\
+    It suspends the current task for a specified number of ticks.
 
-Block 2 stores the hash of Block 1 as its previous hash.
+16. **What is `portTICK_PERIOD_MS`?**\
+    It represents the duration of one RTOS tick in milliseconds.
 
-**Q23. What happens if the data of Block 1 is changed?**
+17. **Why do Task 1 and Task 2 use the same semaphore?**\
+    To ensure that only one task at a time accesses the Serial Monitor.
 
-Its hash changes, and Block 2's previous hash no longer matches it.
+18. **When should a task give the semaphore back?**\
+    After it has finished using the shared resource.
 
-**Q24. Does this practical create a real distributed blockchain?**
+19. **Does this practical use a binary or counting semaphore?**\
+    It uses a binary semaphore.
 
-No. It creates a simple blockchain simulation using Python. It does not implement network distribution or consensus.
+20. **What is the role of `loop()` in this practical?**\
+    The manual says it is not used for the main work because FreeRTOS
+    tasks take over control.
 
-**Q25. What is the purpose of this practical?**
+21. **What does `for(;;)` mean?**\
+    It creates an infinite loop.
 
-To create a chain of at least three blocks, including a Genesis Block, and understand hash-based linking.
+22. **Will the exact order of Task 1 and Task 2 output always be
+    identical?**\
+    Not necessarily. The actual order depends on task scheduling and
+    timing.
 
----
+## Practical 8 -- IPC Simulation Using Arduino and Serial Monitor
 
-# Practical 3 – Simple Storage Smart Contract
+**Title:** Demonstration of Inter-Process Communication (IPC) Simulation
+Using Arduino and Serial Monitor.
 
-### Basic Concepts
+1.  **What is the full form of IPC?**\
+    Inter-Process Communication.
 
-**Q1. What is a Smart Contract?**
+2.  **What is IPC?**\
+    IPC is a mechanism that allows processes to communicate, exchange
+    data and synchronize their actions.
 
-A smart contract is a program stored and executed on a blockchain according to predefined rules.
+3.  **Why is IPC required?**\
+    It is required for data exchange, coordination and synchronization
+    between processes.
 
-**Q2. What is Solidity?**
+4.  **Name some IPC mechanisms.**\
+    Pipes, message queues, semaphores and shared memory.
 
-Solidity is a high-level programming language used to develop smart contracts, especially on Ethereum.
+5.  **Which communication method is used in this practical?**\
+    Serial communication.
 
-**Q3. What is Remix IDE?**
+6.  **What is serial communication?**\
+    It is a method of transferring data one bit at a time.
 
-Remix is a browser-based development environment used to write, compile, deploy and test Solidity smart contracts.
+7.  **Who acts as the sender in this practical?**\
+    The user sending messages through the Serial Monitor.
 
-**Q4. Do we need to install Remix IDE?**
+8.  **Who acts as the receiver?**\
+    Arduino, which reads and responds to the received messages.
 
-No. Remix IDE can be accessed through a web browser.
+9.  **What is the baud rate used in this program?**\
+    The supplied program does not set a baud rate explicitly; it calls
+    `Serial.begin(9600)`, so the baud rate is 9600.
 
-**Q5. What is Ethereum?**
+10. **What does `Serial.available()` do?**\
+    It checks whether incoming serial data is available.
 
-Ethereum is a blockchain platform that supports smart contracts and decentralized applications.
+11. **What does `Serial.readStringUntil('\\n')` do?**\
+    It reads incoming characters until a newline character is received.
 
-**Q6. What is EVM?**
+12. **What is the purpose of `trim()`?**\
+    It removes leading and trailing whitespace from a string.
 
-EVM stands for Ethereum Virtual Machine. It executes smart contract bytecode on Ethereum.
+13. **What is the purpose of `processData()`?**\
+    It checks the received command and returns the appropriate response.
 
-**Q7. What is a State Variable?**
+14. **What happens when the user enters `hello`?**\
+    Arduino responds with `Hi there!`.
 
-A state variable stores data in the smart contract's persistent blockchain storage.
+15. **What happens when the user enters `time`?**\
+    Arduino responds with the elapsed milliseconds returned by
+    `millis()`.
 
-**Q8. What is the purpose of `uint256`?**
+16. **What happens when the user enters `bye`?**\
+    Arduino responds with `Goodbye!`.
 
-It represents an unsigned 256-bit integer.
+17. **What happens when the user enters an unknown command?**\
+    Arduino responds with `Unknown command!`.
 
-**Q9. What is the purpose of the `public` keyword?**
+18. **What does `equalsIgnoreCase()` do?**\
+    It compares two strings without considering uppercase or lowercase
+    differences.
 
-It makes a function or variable accessible according to Solidity's public visibility rules.
+19. **What does `millis()` return?**\
+    It returns the number of milliseconds since the Arduino program
+    started.
 
-**Q10. What is the purpose of the `view` keyword?**
+20. **Is this a real operating-system-level IPC implementation?**\
+    No. It is a simplified simulation of message exchange using Arduino
+    serial communication.
 
-It indicates that a function reads contract state but does not modify it.
+21. **Does the supplied Practical 8 code create FreeRTOS tasks?**\
+    No. The code does not create FreeRTOS tasks, even though the manual
+    lists the FreeRTOS library in its requirements.
 
-### SimpleStorage Contract
+------------------------------------------------------------------------
 
-**Q11. What is SimpleStorage?**
+# PART B -- PROGRAM EXPLANATIONS IN SIMPLE WORDS
 
-SimpleStorage is a smart contract that stores a number and provides functions to set and retrieve it.
+## Practical 1 -- Arduino Uno, Sensors and Arduino IDE
 
-**Q12. What is the purpose of `storedNumber`?**
+**Important:** The supplied Practical 1 manual does not contain a
+source-code program. It is a hardware introduction and interfacing
+practical.
 
-It stores the number permanently in the contract's state.
+### What happens in this practical?
 
-**Q13. What is the purpose of the `set()` function?**
+1.  Install Arduino IDE on the computer.
+2.  Connect Arduino Uno to the computer using the USB cable.
+3.  Select **Tools \> Board \> Arduino Uno**.
+4.  Select the correct COM port using **Tools \> Port**.
+5.  Identify the main parts and pins of Arduino Uno.
+6.  Connect the LED, DHT11 sensor and OLED display as described in the
+    manual.
 
-It changes the value of the `storedNumber` variable.
+### Connections to remember
 
-**Q14. What is the purpose of the `get()` function?**
+  Component     Arduino connection
+  ------------- ---------------------------------
+  LED anode     Pin 13 through 220-ohm resistor
+  LED cathode   GND
+  DHT11 VCC     5V
+  DHT11 GND     GND
+  DHT11 Data    Digital pin 2
+  OLED VCC      5V
+  OLED GND      GND
+  OLED SDA      A4
+  OLED SCL      A5
 
-It returns the currently stored number.
+### Main idea
 
-**Q15. What is the difference between `set()` and `get()`?**
+Arduino is the controller. It can receive information from sensors and
+control output devices such as LEDs and displays.
 
-- `set()` modifies blockchain state and requires a transaction.
-- `get()` reads blockchain state and does not require a transaction when called externally as a view call.
+## Practical 2 -- Display "Hello" on Serial Monitor
 
-**Q16. Why does `set()` require gas?**
+### Program
 
-Because it changes the smart contract's stored data.
+``` cpp
+void setup()
+{
+    Serial.begin(9600);
+}
 
-**Q17. Why is `get()` free when called externally?**
-
-Because it is a read-only call and does not create a blockchain transaction.
-
-**Q18. What is Gas?**
-
-Gas is the unit used to measure computational work performed on Ethereum.
-
-**Q19. What is Remix VM?**
-
-Remix VM is a built-in simulated blockchain environment used to test smart contracts.
-
-**Q20. What is contract deployment?**
-
-Contract deployment means publishing the compiled smart contract to a blockchain network.
-
-**Q21. What happens after deploying a smart contract?**
-
-The contract is assigned a blockchain address and can be interacted with.
-
-**Q22. What is a compiler?**
-
-A compiler converts source code into another executable representation, such as EVM bytecode.
-
-**Q23. What is the purpose of the Solidity Compiler tab?**
-
-It compiles Solidity source code and reports compilation errors.
-
-**Q24. What is the purpose of the Deploy & Run Transactions tab?**
-
-It deploys smart contracts and allows users to interact with their functions.
-
-**Q25. What is the purpose of this practical?**
-
-To write, compile and deploy a SimpleStorage smart contract using Solidity and Remix IDE.
-
----
-
-# Practical 4 – ERC-20 Token Development
-
-### Basic Concepts
-
-**Q1. What is a Token?**
-
-A token is a digital asset created and managed by a smart contract on a blockchain.
-
-**Q2. What is ETH?**
-
-ETH is the native cryptocurrency of the Ethereum network.
-
-**Q3. What is the difference between ETH and an ERC-20 token?**
-
-ETH is Ethereum's built-in cryptocurrency, whereas ERC-20 tokens are created and managed through smart contracts.
-
-**Q4. What is ERC-20?**
-
-ERC-20 stands for Ethereum Request for Comments 20. It defines a standard interface for fungible tokens on Ethereum.
-
-**Q5. What is a Fungible Token?**
-
-A fungible token is interchangeable with another unit of the same token. Every unit has equal value.
-
-**Q6. What is a Non-Fungible Token (NFT)?**
-
-An NFT is a unique digital asset that is not interchangeable on a one-to-one basis with another NFT.
-
-**Q7. What is the difference between Fungible and Non-Fungible Tokens?**
-
-- Fungible tokens are interchangeable.
-- Non-fungible tokens are unique.
-
-**Q8. What are the main functions of ERC-20?**
-
-1. `name()`
-2. `symbol()`
-3. `totalSupply()`
-4. `balanceOf()`
-5. `transfer()`
-6. `approve()`
-7. `transferFrom()`
-
-**Q9. What is the purpose of `balanceOf()`?**
-
-It returns the token balance of a specified account.
-
-**Q10. What is the purpose of `transfer()`?**
-
-It transfers tokens from the caller's account to another account.
-
-**Q11. What is the purpose of `approve()`?**
-
-It allows another account to spend a specified number of tokens on behalf of the token owner.
-
-**Q12. What is the purpose of `transferFrom()`?**
-
-It transfers tokens from an account using an approved allowance.
-
-**Q13. What is `totalSupply()`?**
-
-It returns the total number of token units in circulation as defined by the contract.
-
-### OpenZeppelin
-
-**Q14. What is OpenZeppelin?**
-
-OpenZeppelin provides secure, community-audited implementations of smart contract standards such as ERC-20.
-
-**Q15. Why do we use OpenZeppelin?**
-
-It provides tested implementations and reduces the need to write token logic from scratch.
-
-**Q16. What is inheritance in Solidity?**
-
-Inheritance allows a contract to reuse the properties and functions of another contract.
-
-**Q17. What does `contract MyToken is ERC20` mean?**
-
-It means that MyToken inherits the functionality of the ERC20 contract.
-
-**Q18. What is the purpose of the constructor?**
-
-The constructor executes once when the contract is deployed and initializes the contract.
-
-**Q19. What is the purpose of `_mint()`?**
-
-It creates new tokens and assigns them to a specified address.
-
-**Q20. What is `msg.sender`?**
-
-It represents the address that called the current function.
-
-### Decimals, ABI and Bytecode
-
-**Q21. How many decimal places are used by default in this practical's ERC-20 token?**
-
-18 decimal places.
-
-**Q22. Why do we multiply the initial supply by `10 ** decimals()`?**
-
-To convert the human-readable token supply into the smallest on-chain units.
-
-**Q23. What is ABI?**
-
-ABI stands for Application Binary Interface. It is a JSON description of a smart contract's functions and events.
-
-**Q24. Why is ABI required?**
-
-Applications and wallets use ABI to understand and interact with smart contract functions.
-
-**Q25. What is Bytecode?**
-
-Bytecode is the low-level compiled code executed by the Ethereum Virtual Machine.
-
-**Q26. What is the difference between ABI and Bytecode?**
-
-- ABI describes how to interact with a contract.
-- Bytecode contains the compiled executable contract code.
-
-**Q27. What is Gas?**
-
-Gas measures the computational work required to execute operations on Ethereum.
-
-**Q28. Which operation generally costs more gas: deployment or balanceOf?**
-
-Deployment generally costs more gas because it creates a contract on the blockchain. `balanceOf()` is a read operation and is free when called externally.
-
-**Q29. What is the token name and symbol used in this practical?**
-
-- Token Name: MyCollegeToken
-- Token Symbol: MCT
-
-**Q30. If the initial supply is 1000 tokens and 100 tokens are transferred, what are the balances?**
-
-- Sender: 900 tokens.
-- Receiver: 100 tokens.
-
-**Q31. What is the purpose of this practical?**
-
-To create and deploy an ERC-20 fungible token, transfer tokens and inspect ABI, bytecode and gas costs.
-
----
-
-# Practical 5 – Web3 Application Using Web3.js
-
-### Basic Concepts
-
-**Q1. What is Web3.js?**
-
-Web3.js is a JavaScript library used to interact with Ethereum blockchain networks and smart contracts.
-
-**Q2. What is Web3?**
-
-Web3 refers to a decentralized internet ecosystem that uses blockchain and related technologies.
-
-**Q3. What is Node.js?**
-
-Node.js is a JavaScript runtime environment that allows JavaScript code to execute outside a web browser.
-
-**Q4. What is npm?**
-
-npm stands for Node Package Manager. It is used to install and manage JavaScript packages.
-
-**Q5. What is Ganache?**
-
-Ganache is a local blockchain emulator used to develop and test Ethereum applications.
-
-**Q6. Why do we use Ganache?**
-
-It provides a local blockchain environment with test accounts and test ETH.
-
-**Q7. What is a Provider?**
-
-A provider is the connection point through which an application communicates with a blockchain node.
-
-**Q8. What is the Ganache RPC URL used in this practical?**
-
-`http://localhost:7545`
-
-**Q9. What is an RPC URL?**
-
-RPC stands for Remote Procedure Call. It is an endpoint through which an application communicates with a blockchain node.
-
-**Q10. What is ABI?**
-
-ABI is a JSON description of the smart contract's functions, parameters, return types and other interface information.
-
-**Q11. Why is ABI required in Web3.js?**
-
-Web3.js uses ABI to understand how to interact with smart contract functions.
-
-**Q12. What is a Contract Instance?**
-
-A contract instance is an object created using the contract address and ABI to interact with a deployed smart contract.
-
-**Q13. How do we create a contract instance?**
-
-```javascript
-const contract = new web3.eth.Contract(
-    contractABI,
-    contractAddress
-);
+void loop()
+{
+    Serial.println("Hello");
+    delay(1000);
+}
 ```
 
-**Q14. What is the purpose of `web3.eth.getAccounts()`?**
+### Explanation in simple words
 
-It retrieves the available accounts from the connected blockchain provider.
+-   `void setup()` -- Runs only once when Arduino starts.
+-   `Serial.begin(9600)` -- Starts serial communication at 9600 baud.
+-   `void loop()` -- Runs repeatedly.
+-   `Serial.println("Hello")` -- Prints Hello on the Serial Monitor.
+-   `delay(1000)` -- Waits for one second.
 
-### Call and Send
+### Program flow
 
-**Q15. What is `.call()`?**
+1.  Arduino starts.
+2.  Serial communication is initialized.
+3.  Arduino prints `Hello`.
+4.  It waits for one second.
+5.  It prints `Hello` again.
+6.  The process repeats continuously.
 
-`.call()` is used to execute read-only smart contract functions without creating a blockchain transaction.
+**Remember:** `setup()` runs once; `loop()` runs repeatedly.
 
-**Q16. What is `.send()`?**
+## Practical 3 -- LED Blinking
 
-`.send()` is used to execute state-changing smart contract functions by submitting a transaction.
+### Program
 
-**Q17. What is the difference between `.call()` and `.send()`?**
+``` cpp
+void setup()
+{
+    pinMode(13, OUTPUT);
+}
 
-- `.call()` reads data and does not require transaction gas.
-- `.send()` changes blockchain state and requires gas.
+void loop()
+{
+    digitalWrite(13, HIGH);
+    delay(1000);
 
-**Q18. What is Gas Price?**
-
-Gas price is the amount of cryptocurrency paid per unit of gas.
-
-**Q19. What is Gas Limit?**
-
-Gas limit is the maximum amount of gas allowed for a transaction.
-
-**Q20. What is a Transaction Hash?**
-
-A transaction hash is a unique identifier used to identify a blockchain transaction.
-
-**Q21. What is a Block Number?**
-
-It identifies the position of a block in the blockchain.
-
-**Q22. What is `gasUsed`?**
-
-It represents the amount of gas consumed by a transaction.
-
-### Program and Execution
-
-**Q23. Which smart contract is used in Practical 5?**
-
-SimpleStorage.
-
-**Q24. Which two functions are used in SimpleStorage?**
-
-- `set()` – Writes a value.
-- `get()` – Reads a value.
-
-**Q25. What is the purpose of `prompt-sync`?**
-
-It is a Node.js package used to accept user input from the terminal.
-
-**Q26. What is the purpose of `require()`?**
-
-It loads modules or packages into a Node.js program using CommonJS.
-
-**Q27. What is the purpose of `async` and `await`?**
-
-They are used to work with asynchronous operations and promises.
-
-**Q28. What is the command to initialize a Node.js project?**
-
-```bash
-npm init -y
+    digitalWrite(13, LOW);
+    delay(1000);
+}
 ```
 
-**Q29. What is the command to install Web3.js?**
+### Explanation in simple words
 
-```bash
-npm install web3
+-   `pinMode(13, OUTPUT)` -- Makes pin 13 an output pin.
+-   `digitalWrite(13, HIGH)` -- Turns the LED ON.
+-   `delay(1000)` -- Keeps it ON for one second.
+-   `digitalWrite(13, LOW)` -- Turns the LED OFF.
+-   `delay(1000)` -- Keeps it OFF for one second.
+
+### Program flow
+
+1.  Configure pin 13 as OUTPUT.
+2.  Turn LED ON.
+3.  Wait one second.
+4.  Turn LED OFF.
+5.  Wait one second.
+6.  Repeat.
+
+**Remember:** HIGH = ON, LOW = OFF. One complete ON-OFF cycle takes
+about two seconds.
+
+## Practical 4 -- Push Button with LED
+
+### Program
+
+``` cpp
+int buttonPin = 2;
+int ledPin = 13;
+int buttonState = 0;
+
+void setup()
+{
+    pinMode(buttonPin, INPUT);
+    pinMode(ledPin, OUTPUT);
+}
+
+void loop()
+{
+    buttonState = digitalRead(buttonPin);
+
+    if (buttonState == HIGH)
+    {
+        digitalWrite(ledPin, HIGH);
+    }
+    else
+    {
+        digitalWrite(ledPin, LOW);
+    }
+}
 ```
 
-**Q30. What is the command to install prompt-sync?**
+### Explanation in simple words
 
-```bash
-npm install prompt-sync
+-   `buttonPin = 2` -- The push button is connected to pin 2.
+-   `ledPin = 13` -- The LED is connected to pin 13.
+-   `buttonState = 0` -- Variable used to store the button state.
+-   `pinMode(buttonPin, INPUT)` -- Sets pin 2 as an input.
+-   `pinMode(ledPin, OUTPUT)` -- Sets pin 13 as an output.
+-   `digitalRead(buttonPin)` -- Reads whether the button input is HIGH
+    or LOW.
+-   `if (buttonState == HIGH)` -- Checks whether the button is pressed.
+-   `digitalWrite(ledPin, HIGH)` -- Turns the LED ON.
+-   `else` -- Runs when the button input is not HIGH.
+-   `digitalWrite(ledPin, LOW)` -- Turns the LED OFF.
+
+### Program flow
+
+1.  Arduino reads the push button.
+2.  If the button is pressed, input becomes HIGH and LED turns ON.
+3.  If the button is released, input becomes LOW and LED turns OFF.
+4.  This check repeats continuously.
+
+### Connections to remember
+
+-   Button to 5V and digital pin 2.
+-   10k-ohm pull-down resistor between pin 2 and GND.
+-   LED anode to pin 13 through 220-ohm resistor.
+-   LED cathode to GND.
+
+**Remember:** `digitalRead()` reads an input; `digitalWrite()` controls
+an output.
+
+## Practical 5 -- OLED Display with DHT11 Sensor
+
+### Main code sections
+
+``` cpp
+#include <Wire.h>
+#include <Adafruit_GFX.h>
+#include <Adafruit_SSD1306.h>
+#include <DHT.h>
 ```
 
-**Q31. How do we execute the JavaScript application?**
+These lines include the libraries required for I2C communication, OLED
+graphics/display control and DHT sensor communication.
 
-```bash
-node interact.js
+``` cpp
+#define SCREEN_WIDTH 128
+#define SCREEN_HEIGHT 64
+#define OLED_RESET -1
 ```
 
-**Q32. What is the difference between Remix and Web3.js?**
+These lines define the OLED screen dimensions and reset setting.
 
-- Remix provides a graphical interface for writing, compiling, deploying and testing contracts.
-- Web3.js allows applications to interact programmatically with deployed contracts.
-
-**Q33. What is the purpose of this practical?**
-
-To develop a Node.js application using Web3.js that connects to Ganache and interacts with a deployed smart contract.
-
----
-
-# Practical 6 – Web3 DApp with MetaMask
-
-### DApp Basics
-
-**Q1. What is a DApp?**
-
-DApp stands for Decentralized Application. It is an application that interacts with blockchain using smart contracts.
-
-**Q2. What are the three main components of a DApp?**
-
-1. Frontend.
-2. Smart Contract Backend.
-3. Wallet.
-
-**Q3. Which technologies are used for the frontend in this practical?**
-
-HTML5, CSS3 and JavaScript ES6.
-
-**Q4. What is MetaMask?**
-
-MetaMask is a browser wallet used to connect to blockchain networks, manage accounts and sign transactions.
-
-**Q5. What is the role of MetaMask in a DApp?**
-
-It connects the user to the blockchain, provides account access and requests approval for transactions.
-
-**Q6. What is Web3.js?**
-
-Web3.js is a JavaScript library that connects the frontend application to blockchain and smart contracts.
-
-**Q7. What is the role of Ganache?**
-
-Ganache provides a local Ethereum blockchain for testing.
-
-**Q8. What is the difference between a traditional application and a DApp?**
-
-Traditional applications generally depend on centralized servers, whereas DApps use blockchain-based smart contracts and decentralized infrastructure.
-
-### HTML, CSS and JavaScript
-
-**Q9. What is the purpose of HTML?**
-
-HTML defines the structure and elements of a webpage.
-
-**Q10. What is the purpose of CSS?**
-
-CSS controls the appearance, layout, colours and styling of a webpage.
-
-**Q11. What is the purpose of JavaScript?**
-
-JavaScript handles user interactions, application logic and blockchain communication.
-
-**Q12. What are the three files used in this practical?**
-
-1. `index.html`
-2. `app.js`
-3. `styles.css`
-
-**Q13. What is the purpose of `index.html`?**
-
-It creates the DApp interface containing buttons, input fields and display areas.
-
-**Q14. What is the purpose of `app.js`?**
-
-It handles MetaMask connection, smart contract interaction and transaction processing.
-
-**Q15. What is the purpose of `styles.css`?**
-
-It provides styling and visual design to the DApp.
-
-### MetaMask and Web3.js
-
-**Q16. What is `window.ethereum`?**
-
-It is the Ethereum provider object exposed by MetaMask in the browser.
-
-**Q17. What is the purpose of `eth_requestAccounts`?**
-
-It requests the user's permission to access their MetaMask accounts.
-
-**Q18. What is the purpose of `new Web3(window.ethereum)`?**
-
-It creates a Web3 instance using the provider injected by MetaMask.
-
-**Q19. How is a contract instance created?**
-
-```javascript
-contract = new web3.eth.Contract(
-    contractABI,
-    contractAddress
-);
+``` cpp
+Adafruit_SSD1306 display(SCREEN_WIDTH, SCREEN_HEIGHT, &Wire, OLED_RESET);
 ```
 
-**Q20. What is a Contract Address?**
+Creates the OLED display object with a 128 × 64 resolution and I2C
+communication.
 
-It is the unique blockchain address of a deployed smart contract.
-
-**Q21. What is ABI?**
-
-ABI is a JSON interface that describes the smart contract's functions and how to interact with them.
-
-### Transaction Processing
-
-**Q22. What is the difference between `.call()` and `.send()`?**
-
-- `.call()` reads data without gas.
-- `.send()` changes blockchain state and requires gas.
-
-**Q23. Why does a MetaMask popup appear during `set()`?**
-
-Because `set()` changes blockchain state and requires the user's transaction approval.
-
-**Q24. Why does no MetaMask popup appear during `get()`?**
-
-Because `get()` is a read-only operation.
-
-**Q25. What is Transaction Hash?**
-
-It is the unique identifier of a blockchain transaction.
-
-**Q26. What is Gas Used?**
-
-It represents the computational gas consumed by a transaction.
-
-**Q27. What is Block Number?**
-
-It identifies the block in which a transaction is recorded.
-
-**Q28. What is Chain ID?**
-
-Chain ID is a numeric identifier used to distinguish blockchain networks.
-
-**Q29. Which Chain ID is used for Ganache in this practical?**
-
-1337.
-
-**Q30. Which RPC URL is used for Ganache?**
-
-`http://127.0.0.1:7545`
-
-**Q31. Why do we use a local HTTP server?**
-
-It serves the frontend files through HTTP so the browser can load and run the DApp.
-
-**Q32. Which command starts the local HTTP server in this practical?**
-
-```bash
-python -m http.server 8000
+``` cpp
+#define DHTPIN 2
+#define DHTTYPE DHT11
+DHT dht(DHTPIN, DHTTYPE);
 ```
 
-**Q33. Which URL is used to open the DApp?**
+Sets the DHT11 data pin to digital pin 2 and creates the sensor object.
+
+### Setup function
+
+-   `Serial.begin(9600)` -- Starts serial communication.
+-   `display.begin(..., 0x3C)` -- Initializes the OLED at I2C address
+    `0x3C`.
+-   `display.clearDisplay()` -- Clears the display buffer.
+-   `display.setTextSize(1)` -- Sets text size.
+-   `display.setTextColor(SSD1306_WHITE)` -- Sets text color.
+-   `display.setCursor(0, 0)` -- Sets the starting text position.
+-   `display.println()` -- Adds text to the display buffer.
+-   `display.display()` -- Shows the buffered content on the physical
+    OLED.
+-   `delay(2000)` -- Displays the welcome screen for two seconds.
+-   `dht.begin()` -- Initializes the DHT11 sensor.
+
+### Loop function
+
+-   `dht.readTemperature()` -- Reads temperature.
+-   `dht.readHumidity()` -- Reads humidity.
+-   `display.clearDisplay()` -- Clears the old display content.
+-   `display.setCursor(0, 0)` -- Sets the starting position.
+-   `display.print()` / `display.println()` -- Adds sensor values and
+    text.
+-   `display.display()` -- Updates the physical OLED screen.
+-   `delay(2000)` -- Waits two seconds before the next update.
+
+### Program flow
+
+1.  Initialize the OLED.
+2.  Display a welcome message.
+3.  Initialize DHT11.
+4.  Read temperature and humidity.
+5.  Clear the previous display.
+6.  Display the latest readings.
+7.  Wait two seconds and repeat.
+
+**Remember:** SDA = A4, SCL = A5, DHT11 data = D2, OLED address =
+`0x3C`.
+
+## Practical 6 -- NTC Thermistor with 16×2 LCD
+
+### Important code sections
+
+``` cpp
+#include <LiquidCrystal.h>
+LiquidCrystal lcd(12, 11, 5, 4, 3, 2);
+```
+
+-   Includes the LCD library.
+-   Creates an LCD object.
+-   Pin order is RS, EN, D4, D5, D6 and D7.
+
+``` cpp
+const int thermistorPin = A0;
+const int seriesResistor = 10000;
+const int nominalResistance = 10000;
+const int nominalTemperature = 25;
+const int betaCoefficient = 3950;
+const int samples = 5;
+```
+
+These variables store the thermistor input pin and the values used in
+the temperature calculation. The program takes five analog samples.
+
+### Setup function
+
+``` cpp
+lcd.begin(16, 2);
+lcd.print("Temp: ");
+delay(2000);
+```
+
+-   Initializes the LCD as 16 columns and 2 rows.
+-   Prints the initial text.
+-   Waits two seconds.
+
+### Loop function explained
+
+``` cpp
+float average = 0;
+```
+
+Creates a variable to store the average analog reading.
+
+``` cpp
+for (int i = 0; i < samples; i++)
+{
+    average += analogRead(thermistorPin);
+    delay(10);
+}
+average /= samples;
+```
 
-`http://localhost:8000/index.html`
+-   Reads the analog value five times.
+-   Adds the readings.
+-   Divides the total by five to get the average.
 
-**Q34. What happens if the user rejects a MetaMask transaction?**
+``` cpp
+float resistance = seriesResistor / ((1023.0 / average) - 1);
+```
 
-The transaction is not approved and the application can display an error message.
+Uses the averaged analog reading and series resistor value to calculate
+thermistor resistance according to the voltage-divider formula used in
+the program.
 
-**Q35. What is the purpose of this practical?**
+### Temperature calculation
 
-To develop a browser-based DApp that connects to a smart contract using Web3.js and MetaMask.
+``` cpp
+float steinhart;
+steinhart = resistance / nominalResistance;
+steinhart = log(steinhart);
+steinhart /= betaCoefficient;
+steinhart += 1.0 / (nominalTemperature + 273.15);
+steinhart = 1.0 / steinhart;
+steinhart -= 273.15;
+```
 
----
+In simple words:
 
-# Practical 7 – Hyperledger Fabric Architecture
+1.  Compare the calculated resistance with the nominal resistance.
+2.  Calculate the natural logarithm using `log()`.
+3.  Divide by the Beta coefficient.
+4.  Add the reference-temperature term.
+5.  Take the reciprocal.
+6.  Subtract 273.15 to convert Kelvin to Celsius.
 
-### Blockchain Types
+**Note for accuracy:** The manual calls this the Steinhart-Hart
+equation, but the code shown uses the simplified Beta-coefficient
+thermistor equation. For the practical exam, understand and explain the
+calculation as written in the code.
 
-**Q1. What is Hyperledger Fabric?**
+### Display section
 
-Hyperledger Fabric is a permissioned blockchain platform designed mainly for enterprise applications.
+``` cpp
+lcd.clear();
+lcd.setCursor(0, 0);
+lcd.print("Temp:");
+lcd.setCursor(6, 0);
+lcd.print(steinhart, 1);
+lcd.print(" C");
+delay(1000);
+```
 
-**Q2. What is a Permissioned Blockchain?**
+-   Clears the LCD.
+-   Places the cursor at the first row.
+-   Prints `Temp:`.
+-   Moves the cursor to column 6.
+-   Displays temperature with one decimal place.
+-   Prints the Celsius symbol as `C`.
+-   Waits one second before updating again.
 
-A permissioned blockchain allows only authorized participants to join and interact with the network.
+### Connections to remember
 
-**Q3. What is a Permissionless Blockchain?**
+  -----------------------------------------------------------------------
+  LCD / Thermistor pin                Arduino connection
+  ----------------------------------- -----------------------------------
+  Thermistor VCC                      5V
 
-A permissionless blockchain allows anyone to participate in the network.
+  Thermistor GND                      GND
 
-**Q4. Give examples of Permissionless Blockchains.**
+  Thermistor Analog Output            A0
 
-Bitcoin and Ethereum.
+  LCD VSS                             GND
 
-**Q5. Give examples of Permissioned Blockchains.**
+  LCD VDD                             5V
 
-Hyperledger Fabric, Corda and Quorum.
+  LCD RS                              12
 
-**Q6. What is the difference between Permissioned and Permissionless Blockchain?**
+  LCD EN                              11
 
-- Permissioned blockchain has controlled access.
-- Permissionless blockchain allows open participation.
+  LCD D4                              5
 
-**Q7. What is the main purpose of Hyperledger Fabric?**
+  LCD D5                              4
 
-It is designed to provide a permissioned blockchain environment for enterprise applications.
+  LCD D6                              3
 
-### Hyperledger Fabric Components
+  LCD D7                              2
 
-**Q8. What is a Peer?**
+  LCD RW                              GND
 
-A peer is a network node that maintains a copy of the ledger, validates transactions and executes chaincode.
+  LCD VO                              Contrast potentiometer wiper /
+                                      specified contrast connection
+  -----------------------------------------------------------------------
 
-**Q9. What is an Orderer?**
+**Remember:** NTC resistance decreases when temperature increases. LCD =
+16 columns × 2 rows.
 
-An orderer arranges endorsed transactions in a fixed sequence and creates blocks.
+## Practical 7 -- Semaphore for Serial Monitor Access Control
 
-**Q10. What is a Channel?**
+### Main code sections
 
-A channel is a private communication path between selected organizations.
+``` cpp
+#include <Arduino_FreeRTOS.h>
+#include <semphr.h>
+```
 
-**Q11. What is a Ledger?**
+-   Includes the FreeRTOS library.
+-   Includes semaphore functions.
 
-A ledger is a distributed database that stores transaction history and current asset values.
+``` cpp
+SemaphoreHandle_t xSerialSemaphore;
+```
 
-**Q12. What are the two components of a Ledger?**
+Declares a handle used to refer to the semaphore.
 
-1. Blockchain.
-2. World State.
+``` cpp
+void Task1(void *pvParameters);
+void Task2(void *pvParameters);
+```
 
-**Q13. What is Blockchain in the Ledger?**
+Declares the two task functions before they are used.
 
-It stores the immutable transaction history.
+### Setup function
 
-**Q14. What is World State?**
+``` cpp
+Serial.begin(9600);
+```
 
-World State stores the current values of assets.
+Starts serial communication at 9600 baud.
 
-**Q15. What is Chaincode?**
+``` cpp
+xSerialSemaphore = xSemaphoreCreateBinary();
+```
 
-Chaincode is application code that implements business rules in Hyperledger Fabric.
+Creates a binary semaphore.
 
-**Q16. What is Certificate Authority (CA)?**
+``` cpp
+xSemaphoreGive(xSerialSemaphore);
+```
 
-Certificate Authority issues digital certificates and authenticates network participants.
+Makes the semaphore available so the first task can take it.
 
-**Q17. Why are digital certificates used?**
+``` cpp
+xTaskCreate(Task1, "Task 1", 128, NULL, 1, NULL);
+xTaskCreate(Task2, "Task 2", 128, NULL, 1, NULL);
+```
 
-They help identify and authenticate authorized participants in the network.
+Creates two FreeRTOS tasks named Task 1 and Task 2.
 
-**Q18. What is Modular Architecture?**
+### Loop function
 
-Modular architecture allows different components of the blockchain system to be configured or replaced according to requirements.
+``` cpp
+void loop()
+{
+    // Not used with FreeRTOS, tasks take over control
+}
+```
 
-### Consensus and Transaction Processing
+The practical's main work is performed by FreeRTOS tasks rather than by
+the normal Arduino loop.
 
-**Q19. What is Consensus?**
+### Task 1 and Task 2
 
-Consensus is the process through which network participants agree on the valid state of the blockchain.
+Both tasks follow the same basic sequence:
 
-**Q20. What is BFT?**
+1.  Enter an infinite loop using `for(;;)`.
+2.  Try to take the semaphore using `xSemaphoreTake()`.
+3.  If the semaphore is obtained, print a message to Serial Monitor.
+4.  Wait for one second using `vTaskDelay()`.
+5.  Print that the task is done.
+6.  Give the semaphore back using `xSemaphoreGive()`.
+7.  Wait before trying again.
 
-BFT stands for Byzantine Fault Tolerance. It is a consensus approach that allows participants to reach agreement despite certain faulty or malicious participants.
+### Important statements
 
-**Q21. What are the four phases of Hyperledger Fabric transaction processing described in the manual?**
+-   `xSemaphoreTake(xSerialSemaphore, portMAX_DELAY)` -- Waits until the
+    semaphore is available.
+-   `pdTRUE` -- Indicates the semaphore was successfully taken.
+-   `Serial.println()` -- Prints the task's message.
+-   `vTaskDelay(1000 / portTICK_PERIOD_MS)` -- Delays the task for
+    approximately one second.
+-   `xSemaphoreGive()` -- Releases the semaphore so another task can use
+    the shared resource.
+-   `for(;;)` -- Runs the task continuously.
 
-1. Endorsement.
-2. Ordering.
-3. Validation.
-4. Commit.
+### Program flow
 
-**Q22. What happens during Endorsement?**
+Task 1 and Task 2 both request the same semaphore. Only the task that
+obtains it can print its protected messages. After it gives the
+semaphore back, another task can obtain it.
 
-The client submits a transaction to endorsing peers. Peers simulate its execution and return signed endorsements if valid.
+**Remember:** Create = `xSemaphoreCreateBinary()`, take =
+`xSemaphoreTake()`, release = `xSemaphoreGive()`, create task =
+`xTaskCreate()`.
 
-**Q23. What happens during Ordering?**
+## Practical 8 -- IPC Simulation Using Arduino and Serial Monitor
 
-The orderer collects endorsed transactions, arranges them in order and creates blocks.
+### Setup function
 
-**Q24. What happens during Validation?**
+``` cpp
+void setup()
+{
+    Serial.begin(9600);
+    Serial.println("IPC Simulation Started");
+    Serial.println("Type a message and press Enter:");
+}
+```
 
-Peers check endorsement signatures, policies and transaction validity.
+-   Starts serial communication at 9600 baud.
+-   Prints the IPC simulation start message.
+-   Asks the user to enter a message.
 
-**Q25. What happens during Commit?**
+### Loop function
 
-Valid transactions are added to the ledger and the world state is updated.
+``` cpp
+if (Serial.available() > 0)
+```
 
-**Q26. Does Hyperledger Fabric require mining like Proof of Work?**
+Checks whether the user has sent any data through the Serial Monitor.
 
-No. It does not require Proof-of-Work mining.
+``` cpp
+String receivedData = Serial.readStringUntil('\n');
+```
 
-**Q27. What are the advantages of Hyperledger Fabric?**
+Reads the incoming message until the Enter/newline character.
 
-1. No mining.
-2. Energy efficiency.
-3. Fast transaction finality.
-4. Private channels.
-5. Customizable endorsement policies.
-6. Enterprise access control.
+``` cpp
+receivedData.trim();
+```
 
-### Enterprise Applications
+Removes unwanted spaces from the beginning and end of the received text.
 
-**Q28. What is TradeLens?**
+``` cpp
+Serial.print("Sender (Process 1) sent: ");
+Serial.println(receivedData);
+```
 
-TradeLens was a blockchain-based shipping documentation platform built on Hyperledger Fabric, described in the practical manual.
+Displays the message received from the sender.
 
-**Q29. Which company is associated with TradeLens in this practical?**
+``` cpp
+String response = processData(receivedData);
+```
 
-Maersk.
+Sends the received message to the `processData()` function and stores
+its response.
 
-**Q30. What problem did TradeLens address?**
+``` cpp
+Serial.print("Receiver (Process 2) responded: ");
+Serial.println(response);
+```
 
-It addressed delays and manual verification in international shipping documentation.
+Displays the receiver's response.
 
-**Q31. What is Tracr?**
+``` cpp
+Serial.println("\nType next message:");
+```
 
-Tracr is a diamond-tracking platform described in the manual for recording diamond history and authenticity.
+Asks the user to enter another message.
 
-**Q32. Which company is associated with Tracr?**
+### `processData()` function
 
-De Beers.
+``` cpp
+String processData(String input)
+```
 
-**Q33. What is the purpose of Tracr?**
+This function receives a string and returns a string response.
 
-It helps track diamonds through the supply chain and verify their authenticity.
+``` cpp
+if (input.equalsIgnoreCase("hello"))
+{
+    return "Hi there!";
+}
+```
 
-**Q34. What is the difference between Bitcoin and Hyperledger Fabric?**
+If the input is hello, it returns Hi there!.
 
-- Bitcoin is permissionless and mainly used for digital currency.
-- Hyperledger Fabric is permissioned and designed for enterprise applications.
+``` cpp
+else if (input.equalsIgnoreCase("time"))
+{
+    return String("Current millis: ") + millis();
+}
+```
 
-**Q35. What is the purpose of this practical?**
+If the input is time, it returns the elapsed time in milliseconds.
 
-To understand Hyperledger Fabric architecture and distinguish between permissioned and permissionless blockchains.
+``` cpp
+else if (input.equalsIgnoreCase("bye"))
+{
+    return "Goodbye!";
+}
+```
 
----
+If the input is bye, it returns Goodbye!.
 
-# Practical 8 – Emerging Blockchain Platform (Kadena)
+``` cpp
+else
+{
+    return "Unknown command!";
+}
+```
 
-### Blockchain Evaluation
+For any other command, it returns Unknown command!.
 
-**Q1. Why do we need alternative blockchain platforms?**
+### Program flow
 
-Alternative platforms aim to address limitations related to scalability, transaction speed, privacy, security and cost.
+1.  Arduino starts serial communication.
+2.  User types a message in Serial Monitor.
+3.  Arduino checks whether data is available.
+4.  Arduino reads and trims the message.
+5.  Arduino passes the message to `processData()`.
+6.  The function checks the command and prepares a response.
+7.  Arduino displays the response.
+8.  The program waits for the next message.
 
-**Q2. What are the limitations of Bitcoin mentioned in the practical?**
+### Commands to remember
 
-Bitcoin supports approximately 7 TPS and lacks general-purpose smart contracts.
+  Sender input      Receiver response
+  ----------------- -----------------------
+  `hello`           `Hi there!`
+  `time`            `Current millis: ...`
+  `bye`             `Goodbye!`
+  Any other input   `Unknown command!`
 
-**Q3. What are the limitations of Ethereum mentioned in the practical?**
+**Important distinction:** This practical is a simplified IPC
+simulation. The user acts as the sender and Arduino acts as the
+receiver. The supplied Practical 8 program does not create actual
+operating-system processes or FreeRTOS tasks, even though FreeRTOS is
+listed in the requirements.
 
-High gas fees during congestion and environmental concerns associated with Proof of Work.
+------------------------------------------------------------------------
 
-**Q4. What are the main criteria used to evaluate a blockchain?**
+# PART C -- LAST-MINUTE QUICK REVISION
 
-1. Consensus Mechanism.
-2. Scalability and Performance.
-3. Security Model.
+## Important pins and connections
 
-**Q5. What is Consensus Mechanism?**
+  -----------------------------------------------------------------------
+  Practical                           Important pin / connection
+  ----------------------------------- -----------------------------------
+  1                                   LED D13; DHT11 data D2; OLED SDA
+                                      A4, SCL A5
 
-It is the process through which network participants agree on the canonical blockchain state.
+  2                                   Serial Monitor at 9600 baud
 
-**Q6. What is PoW?**
+  3                                   LED D13
 
-Proof of Work is a consensus mechanism that uses computational work to validate transactions.
+  4                                   Button D2; LED D13; 10k-ohm
+                                      pull-down
 
-**Q7. What is PoS?**
+  5                                   OLED SDA A4, SCL A5; DHT11 data D2;
+                                      I2C address 0x3C
 
-Proof of Stake is a consensus mechanism in which participants stake cryptocurrency to take part in validation.
+  6                                   Thermistor analog output A0; LCD RS
+                                      12, EN 11, D4 5, D5 4, D6 3, D7 2
 
-**Q8. What is BFT?**
+  7                                   Serial at 9600; binary semaphore;
+                                      Task 1 and Task 2
 
-Byzantine Fault Tolerance is a consensus approach that enables participants to agree despite certain faulty or malicious nodes.
+  8                                   Serial at 9600; sender = user;
+                                      receiver = Arduino
+  -----------------------------------------------------------------------
 
-**Q9. What is DPoS?**
+## Important Arduino functions
 
-Delegated Proof of Stake combines Proof of Stake with community voting to select validators.
+  Function                     Remember it as
+  ---------------------------- -------------------------------------
+  `setup()`                    Runs once
+  `loop()`                     Repeats continuously
+  `pinMode()`                  Sets pin direction
+  `digitalWrite()`             Sets output HIGH or LOW
+  `digitalRead()`              Reads digital input
+  `analogRead()`               Reads analog input
+  `delay()`                    Pauses program in milliseconds
+  `Serial.begin()`             Starts serial communication
+  `Serial.print()`             Prints without automatic new line
+  `Serial.println()`           Prints and moves to next line
+  `Serial.available()`         Checks incoming serial data
+  `Serial.readStringUntil()`   Reads serial text until a character
+  `millis()`                   Milliseconds since program started
+  `lcd.begin()`                Initializes character LCD
+  `lcd.setCursor()`            Sets LCD cursor position
+  `lcd.clear()`                Clears LCD
+  `display.display()`          Sends buffer to OLED
+  `dht.readTemperature()`      Reads temperature
+  `dht.readHumidity()`         Reads humidity
 
-**Q10. What is TPS?**
+## One-line concepts to memorize
 
-TPS stands for Transactions Per Second. It measures transaction throughput.
+-   **Arduino Uno:** Microcontroller board based on ATmega328P.
+-   **GPIO:** General Purpose Input/Output.
+-   **Serial communication:** Transfers data one bit at a time.
+-   **Baud rate:** Serial signaling rate; these serial practicals use
+    9600.
+-   **I2C:** Two-wire serial protocol using SDA and SCL.
+-   **OLED:** Self-lighting display technology.
+-   **DHT11:** Temperature and humidity sensor.
+-   **NTC:** Resistance decreases when temperature increases.
+-   **LCD RG1602A:** 16-column, 2-row character display.
+-   **Semaphore:** Synchronization mechanism for controlling access to
+    shared resources.
+-   **FreeRTOS:** Real-time operating system kernel for
+    microcontrollers.
+-   **IPC:** Inter-Process Communication; enables processes to exchange
+    data and coordinate.
 
-**Q11. What is Latency?**
+## Before entering the practical exam
 
-Latency is the time taken for a transaction to reach finality.
+-   [ ] Remember the aim and working principle of each practical.
+-   [ ] Revise the important code statements and their functions.
+-   [ ] Remember the Arduino pin connections.
+-   [ ] Remember the expected output.
+-   [ ] Be able to explain what happens inside `setup()` and `loop()`.
+-   [ ] For Practical 7, remember semaphore create, take and give.
+-   [ ] For Practical 8, remember sender, receiver and the four
+    commands.
+-   [ ] Check the selected Arduino board, COM port and Serial Monitor
+    baud rate when performing the practical.
 
-**Q12. What is Bandwidth?**
+------------------------------------------------------------------------
 
-Bandwidth is the amount of data that can be transferred over a network in a given time.
-
-**Q13. What is Sharding?**
-
-Sharding divides a blockchain network into smaller parts to enable parallel processing.
-
-**Q14. What is a Sidechain?**
-
-A sidechain is a separate blockchain connected to a main blockchain.
-
-**Q15. What is a Layer-2 Solution?**
-
-A Layer-2 solution processes transactions outside the main blockchain and periodically settles them on the main chain.
-
-### Kadena
-
-**Q16. What is Kadena?**
-
-Kadena is a blockchain platform designed to improve scalability, privacy and security.
-
-**Q17. What are the main features of Kadena?**
-
-1. Scalable BFT consensus.
-2. Pact smart contract language.
-3. Key rotation.
-4. Symmetric on-chain encryption.
-5. Incremental hashing.
-6. Double Ratchet protocol.
-
-**Q18. What is Scalable BFT?**
-
-It is Kadena's consensus algorithm, described in the manual as being based on Raft and designed to support thousands of nodes.
-
-**Q19. What is Raft?**
-
-Raft is a consensus algorithm used to maintain agreement among distributed nodes through leader-based coordination and log replication.
-
-**Q20. What is Incremental Hashing?**
-
-Incremental hashing updates the hash as new log entries are added.
-
-**Q21. What is Key Rotation?**
-
-Key rotation is the process of periodically changing cryptographic keys to improve security.
-
-**Q22. What is Symmetric Encryption?**
-
-Symmetric encryption uses the same secret key for encryption and decryption.
-
-**Q23. What is the Double Ratchet Protocol?**
-
-It is a cryptographic protocol that helps maintain confidentiality by continuously evolving cryptographic keys.
-
-### Pact Smart Contract Language
-
-**Q24. What is Pact?**
-
-Pact is a Turing-incomplete smart contract language developed for Kadena.
-
-**Q25. Why is Pact Turing-incomplete?**
-
-It limits programming complexity and makes contracts easier to analyze, audit and test.
-
-**Q26. What are the important features of Pact?**
-
-1. Keysets.
-2. Modules.
-3. Tables.
-4. Human-readable contracts.
-5. Deterministic execution.
-6. Immutable variables.
-
-**Q27. What are Keysets in Pact?**
-
-Keysets provide authorization mechanisms that control access to contract modules and tables.
-
-**Q28. What are Modules in Pact?**
-
-Modules contain and organize smart contract business logic.
-
-**Q29. What are Tables in Pact?**
-
-Tables store data and use access controls to restrict access.
-
-**Q30. What is the difference between Turing-complete and Turing-incomplete languages?**
-
-- Turing-complete languages support general computation, including unrestricted looping.
-- Turing-incomplete languages restrict certain computational capabilities.
-
-**Q31. Why is Pact considered safer?**
-
-Its limited programming complexity makes smart contracts easier to analyze, audit and test.
-
-### Kadena Transaction Process
-
-**Q32. What are the main stages of Kadena transaction processing?**
-
-1. Transaction Origination.
-2. Replication and Consensus.
-3. Smart Contract Execution.
-
-**Q33. What happens during Transaction Origination?**
-
-The user signs and broadcasts a transaction. A leader node receives it and adds it to an immutable log.
-
-**Q34. What happens during Replication and Consensus?**
-
-The leader broadcasts the transaction to other nodes. Nodes verify the leader's signature, replicate the log and calculate their own incremental hashes.
-
-**Q35. What is Quorum?**
-
-Quorum is the required number of nodes whose agreement is needed to commit a transaction.
-
-**Q36. What happens during Smart Contract Execution?**
-
-The system verifies signatures, compiles Pact code and executes the business logic.
-
-**Q37. What is Rollback?**
-
-Rollback reverts changes when an error occurs during transaction execution.
-
-### Pact Execution and Determinism
-
-**Q38. What are the three execution modes of Pact?**
-
-1. Contract Definition.
-2. Transaction Execution.
-3. Querying.
-
-**Q39. What is Contract Definition?**
-
-It defines the contract structure and business logic.
-
-**Q40. What is Transaction Execution?**
-
-It executes the business logic encoded in a smart contract.
-
-**Q41. What is Querying?**
-
-Querying retrieves contract data without changing the blockchain state.
-
-**Q42. What is Pervasive Determinism?**
-
-It is the concept in Kadena where consensus and transaction execution are designed to produce predictable and consistent results.
-
-**Q43. Why is determinism important in blockchain?**
-
-It ensures that network nodes obtain consistent results from transaction execution.
-
-### Comparison
-
-**Q44. What is the difference between Kadena and Ethereum?**
-
-- Kadena uses Pact, a Turing-incomplete smart contract language.
-- Ethereum commonly uses Solidity, which is Turing-complete.
-- Kadena emphasizes scalability, privacy and deterministic execution.
-- Ethereum supports a broad ecosystem of smart contracts and DApps.
-
-**Q45. What is the purpose of this practical?**
-
-To study and evaluate an emerging blockchain platform and understand its consensus, scalability, security and smart contract features.
-
----
-
-# Important One-Line Revision Questions
-
-| Question | Answer |
-|---|---|
-| SHA-256 output size | 256 bits |
-| SHA-256 hexadecimal length | 64 characters |
-| Python hashing library | hashlib |
-| Python digital signature library | ecdsa |
-| Elliptic curve used in Practical 1 | SECP256k1 |
-| First block of blockchain | Genesis Block |
-| Hash algorithm used in Practical 2 | SHA-256 |
-| Smart contract language | Solidity |
-| Smart contract IDE | Remix |
-| Ethereum virtual machine | EVM |
-| Solidity storage type used | uint256 |
-| ERC-20 token type | Fungible |
-| Token name in Practical 4 | MyCollegeToken |
-| Token symbol | MCT |
-| ERC-20 default decimals in this practical | 18 |
-| ABI full form | Application Binary Interface |
-| Web3.js purpose | Blockchain interaction using JavaScript |
-| Node.js purpose | JavaScript runtime |
-| Ganache purpose | Local blockchain emulator |
-| Web3 read operation | .call() |
-| Web3 write operation | .send() |
-| DApp full form | Decentralized Application |
-| MetaMask purpose | Wallet and transaction signing |
-| Ganache Chain ID in Practical 6 | 1337 |
-| Hyperledger Fabric type | Permissioned blockchain |
-| Hyperledger transaction phases | Endorsement, Ordering, Validation, Commit |
-| Peer purpose | Maintains ledger and executes chaincode |
-| Orderer purpose | Orders transactions and creates blocks |
-| Chaincode purpose | Implements business rules |
-| Certificate Authority purpose | Issues digital certificates |
-| Kadena smart contract language | Pact |
-| Pact type | Turing-incomplete |
-| Kadena consensus | Scalable BFT |
-| Kadena execution modes | Definition, Execution, Querying |
-| Kadena transaction stages | Origination, Replication and Consensus, Smart Contract Execution |
-
----
-
-# Final Viva Preparation Tips
-
-1. Learn the aim of each practical.
-2. Understand the purpose of every tool and technology used.
-3. Remember important functions and commands from the programs.
-4. Understand the difference between `.call()` and `.send()`.
-5. Learn the difference between permissioned and permissionless blockchains.
-6. Remember the four phases of Hyperledger Fabric transaction processing.
-7. Understand Pact, Scalable BFT and Kadena transaction processing.
-8. Be prepared to explain the output of each practical.
-9. Practise explaining each practical in your own words.
-10. If the examiner asks about a function, explain its purpose and give a simple example.
-
-**Best of luck with your Blockchain Fundamentals practical viva!**
+**End of revision notes -- Embedded System Lab (7IT06).**
