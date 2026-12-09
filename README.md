@@ -1,1238 +1,991 @@
-# Embedded Systems Lab (7IT06)
+# Machine Learning Practical Viva Questions, Answers & Programs
 
-## Quick Practical Exam Revision -- Practicals 1 to 8
+## Experiments 1--8 \| B.E. Information Technology
 
-**Purpose:** Quick revision of viva questions and simple explanations of
-the programs used in the practicals.
+This document contains exam-oriented viva questions and answers followed
+by the Python program for each experiment. The answers use simple
+language suitable for practical examinations.
 
-> **How to revise:** First read the "Program in simple words" section
-> for each practical. Then revise the viva questions. Practical 1 has no
-> source code in the supplied manual; its revision is focused on the
-> Arduino board, IDE and connections. Practical 7 and 8 are based on the
-> code/text supplied in the conversation.
+> **Note:** Run the programs in an environment with the required
+> libraries installed. Dataset downloads may require an internet
+> connection. Outputs can vary slightly with library versions and random
+> initialization.
 
 ------------------------------------------------------------------------
 
-# PART A -- VIVA QUESTIONS AND ANSWERS
-
-## Practical 1 -- Arduino Uno, Sensors and Arduino IDE
-
-**Title:** Demonstration of Arduino Uno Development Board, Various
-Sensors, and Installation of Arduino IDE Software.
-
-1.  **What is Arduino Uno?**\
-    Arduino Uno is a microcontroller development board based on the
-    ATmega328P.
-
-2.  **Which microcontroller is used in Arduino Uno?**\
-    ATmega328P.
-
-3.  **How many digital I/O pins are available on Arduino Uno?**\
-    14 digital I/O pins, numbered 0 to 13.
-
-4.  **How many analog input pins are available?**\
-    Six analog input pins, A0 to A5.
-
-5.  **What is Arduino IDE?**\
-    Arduino IDE is software used to write, compile and upload programs
-    to Arduino boards.
-
-6.  **What is the function of the USB cable?**\
-    It connects Arduino to the computer for programming and USB power.
-
-7.  **What is an LED?**\
-    LED stands for Light Emitting Diode. It is an output device that
-    produces light when current flows through it in the correct
-    direction.
-
-8.  **Why is a 220-ohm resistor used with an LED?**\
-    It limits current and helps protect the LED.
-
-9.  **What is DHT11?**\
-    DHT11 is a sensor used to measure temperature and humidity.
-
-10. **What is an OLED display?**\
-    OLED stands for Organic Light Emitting Diode. It is a display
-    technology in which pixels produce their own light.
-
-11. **What is I2C?**\
-    I2C is a serial communication protocol that uses SDA and SCL lines.
-
-12. **Which Arduino Uno pins are used for I2C?**\
-    A4 is SDA and A5 is SCL.
-
-13. **What is the function of the microcontroller?**\
-    It executes the program and controls the connected input and output
-    devices.
-
-14. **What is the purpose of selecting Board and Port in Arduino IDE?**\
-    The Board setting selects the target Arduino model, and the Port
-    setting selects the connected device's communication port.
-
-15. **What is the difference between an input and an output device?**\
-    An input device provides information to the controller; an output
-    device receives control signals from the controller.
-
-## Practical 2 -- Display "Hello" on Serial Monitor
-
-**Title:** Write and Upload a Simple Program Using C Language on Arduino
-Uno Board to Display "Hello" over the Serial Monitor.
-
-1.  **What is serial communication?**\
-    It is a method of transferring data one bit at a time between
-    devices.
-
-2.  **What is the Serial Monitor?**\
-    It is an Arduino IDE window used to send data to and receive data
-    from the Arduino through serial communication.
-
-3.  **Which function initializes serial communication?**\
-    `Serial.begin()`.
-
-4.  **What does `Serial.begin(9600)` mean?**\
-    It starts serial communication at a baud rate of 9600.
-
-5.  **What is baud rate?**\
-    Baud rate is the signaling rate used for serial communication. In
-    this practical, it is set to 9600.
-
-6.  **What is the purpose of `Serial.println()`?**\
-    It prints data on the Serial Monitor and moves the cursor to the
-    next line.
-
-7.  **What is the purpose of `delay(1000)`?**\
-    It pauses program execution for 1000 milliseconds, or one second.
-
-8.  **What is the `setup()` function?**\
-    It runs once when the Arduino starts or resets.
-
-9.  **What is the `loop()` function?**\
-    It runs repeatedly after `setup()` finishes.
-
-10. **How often is "Hello" displayed?**\
-    Approximately once every second.
-
-11. **What happens if the Serial Monitor baud rate does not match the
-    program?**\
-    The received text may appear as unreadable or incorrect characters.
-
-12. **How do you open the Serial Monitor?**\
-    Select Tools \> Serial Monitor or press Ctrl + Shift + M.
-
-## Practical 3 -- LED Blinking
-
-**Title:** Write and upload a basic LED blinking program using the C
-language on an Arduino Uno board.
-
-1.  **What is an LED?**\
-    LED stands for Light Emitting Diode. It emits light when current
-    flows through it in the correct direction.
-
-2.  **Which pin is used for the LED in this practical?**\
-    Digital pin 13.
-
-3.  **What is GPIO?**\
-    GPIO stands for General Purpose Input/Output. These pins can be
-    configured as digital inputs or outputs.
-
-4.  **What is the purpose of `pinMode()`?**\
-    It configures a pin as INPUT or OUTPUT.
-
-5.  **What does `pinMode(13, OUTPUT)` do?**\
-    It configures digital pin 13 as an output pin.
-
-6.  **What does `digitalWrite(13, HIGH)` do?**\
-    It sets pin 13 HIGH, turning the connected LED ON.
-
-7.  **What does `digitalWrite(13, LOW)` do?**\
-    It sets pin 13 LOW, turning the connected LED OFF.
-
-8.  **What is the purpose of `delay(1000)`?**\
-    It pauses the program for one second.
-
-9.  **Why is a 220-ohm resistor used?**\
-    It limits current through the LED.
-
-10. **What is the time period of one complete ON-OFF cycle in this
-    program?**\
-    Two seconds: one second ON and one second OFF.
-
-11. **What happens if the delay is changed to 500 milliseconds?**\
-    The LED changes state every half-second and blinks faster.
-
-12. **Why is the `loop()` function used?**\
-    It repeatedly executes the instructions, making the LED blink
-    continuously.
-
-## Practical 4 -- Push Button Interfacing with LED
-
-**Title:** Write and upload a basic C language code on an Arduino Uno
-board for interfacing Push Button with LED.
-
-1.  **What is a push button?**\
-    It is a digital input device used to provide a HIGH or LOW signal to
-    the Arduino.
-
-2.  **Which pin is connected to the push button?**\
-    Digital pin 2.
-
-3.  **Which pin is connected to the LED?**\
-    Digital pin 13.
-
-4.  **What is `buttonState`?**\
-    It is a variable that stores the current state read from the push
-    button.
-
-5.  **What does `digitalRead()` do?**\
-    It reads the digital state of an input pin.
-
-6.  **What does `digitalRead(buttonPin)` return?**\
-    It reads either HIGH or LOW from the specified digital pin.
-
-7.  **What is the purpose of `if-else`?**\
-    It allows the program to choose between two actions based on a
-    condition.
-
-8.  **What happens when the button is pressed in this circuit?**\
-    The input reads HIGH and the LED turns ON.
-
-9.  **What happens when the button is released?**\
-    The input reads LOW and the LED turns OFF.
-
-10. **What is a pull-down resistor?**\
-    It keeps an input pin at a defined LOW level when the button is not
-    pressed.
-
-11. **Why is a 10k-ohm resistor connected between pin 2 and GND?**\
-    It acts as a pull-down resistor and prevents the input from
-    floating.
-
-12. **Why is a 220-ohm resistor used with the LED?**\
-    It limits current through the LED.
-
-13. **What is the difference between `digitalRead()` and
-    `digitalWrite()`?**\
-    `digitalRead()` reads a digital input; `digitalWrite()` sets a
-    digital output HIGH or LOW.
-
-## Practical 5 -- OLED Display with Sensor Data
-
-**Title:** Demonstrate OLED Display with Arduino Uno for Text and Sensor
-Data Visualization.
-
-1.  **What is OLED?**\
-    OLED stands for Organic Light Emitting Diode. It is a self-lighting
-    display technology.
-
-2.  **Which OLED driver is used in this practical?**\
-    SSD1306.
-
-3.  **What is the display resolution?**\
-    128 × 64 pixels.
-
-4.  **What is I2C?**\
-    I2C is a serial communication protocol using SDA and SCL lines.
-
-5.  **Which Arduino Uno pins are used for I2C?**\
-    SDA = A4 and SCL = A5.
-
-6.  **Which libraries are used in the program?**\
-    `Wire.h`, `Adafruit_GFX.h`, `Adafruit_SSD1306.h` and `DHT.h`.
-
-7.  **What is the purpose of `Wire.h`?**\
-    It provides I2C communication support.
-
-8.  **What is the purpose of `Adafruit_GFX.h`?**\
-    It provides graphics and text functions for displays.
-
-9.  **What is the purpose of `Adafruit_SSD1306.h`?**\
-    It provides functions to control an SSD1306 OLED display.
-
-10. **What is the purpose of `DHT.h`?**\
-    It provides functions to communicate with DHT-series sensors.
-
-11. **Which pin is connected to the DHT11 data line?**\
-    Digital pin 2.
-
-12. **What does `dht.readTemperature()` do?**\
-    It reads the temperature from the DHT11 sensor in Celsius by
-    default.
-
-13. **What does `dht.readHumidity()` do?**\
-    It reads the relative humidity from the DHT11 sensor.
-
-14. **What does `display.clearDisplay()` do?**\
-    It clears the display buffer before new content is drawn.
-
-15. **What does `display.display()` do?**\
-    It sends the buffered content to the physical OLED screen.
-
-16. **What is the I2C address used in this program?**\
-    `0x3C`.
-
-17. **How frequently are the readings refreshed in the code?**\
-    Every two seconds.
-
-18. **Can a potentiometer be used as an alternative sensor according to
-    the manual?**\
-    Yes, the manual lists a potentiometer as an alternative analog
-    sensor. However, the supplied program specifically reads a DHT11
-    sensor.
-
-## Practical 6 -- NTC Thermistor and RG1602A LCD
-
-**Title:** Temperature Measurement and Display Using 4-Pin NTC
-Thermistor Temperature Sensor Module and Arduino UNO with RG1602A LCD
-Display.
-
-1.  **What is a thermistor?**\
-    A thermistor is a resistor whose resistance changes with
-    temperature.
-
-2.  **What is NTC?**\
-    NTC stands for Negative Temperature Coefficient.
-
-3.  **How does an NTC thermistor behave when temperature increases?**\
-    Its resistance decreases.
-
-4.  **Which Arduino analog pin is used for the thermistor output?**\
-    A0.
-
-5.  **What is RG1602A?**\
-    It is a 16-column by 2-row character LCD display.
-
-6.  **Which library is used to control the LCD?**\
-    `LiquidCrystal.h`.
-
-7.  **What does `LiquidCrystal lcd(12, 11, 5, 4, 3, 2)` mean?**\
-    It creates an LCD object and assigns the RS, EN, D4, D5, D6 and D7
-    pins respectively.
-
-8.  **What does `lcd.begin(16, 2)` do?**\
-    It initializes the LCD as a 16-column, 2-row display.
-
-9.  **What is the purpose of `analogRead(A0)`?**\
-    It reads the analog value from pin A0.
-
-10. **What is the range of Arduino Uno's 10-bit analog reading?**\
-    0 to 1023.
-
-11. **Why are multiple analog samples taken?**\
-    To calculate an average reading and reduce the effect of small
-    fluctuations.
-
-12. **What is the purpose of `samples = 5`?**\
-    It specifies that five analog readings are taken for averaging.
-
-13. **What is the purpose of the series resistor?**\
-    It forms a voltage divider with the thermistor so the analog voltage
-    can be measured.
-
-14. **What is the Beta coefficient?**\
-    It is a thermistor parameter used in the resistance-temperature
-    calculation.
-
-15. **What does `log()` do in the calculation?**\
-    It calculates the natural logarithm.
-
-16. **What does `lcd.setCursor()` do?**\
-    It sets the position where the next text will be printed.
-
-17. **What does `lcd.print(steinhart, 1)` do?**\
-    It displays the temperature value with one digit after the decimal
-    point.
-
-18. **What does `lcd.clear()` do?**\
-    It clears the LCD display.
-
-19. **What is the purpose of the potentiometer on the LCD?**\
-    It adjusts the LCD contrast.
-
-20. **How often does the program refresh the display?**\
-    Approximately every one second.
-
-## Practical 7 -- Semaphore for Serial Monitor Access Control
-
-**Title:** Demonstration of Semaphore for Serial Monitor Access Control
-using Arduino.
-
-1.  **What is a semaphore?**\
-    A semaphore is a synchronization mechanism used to control access to
-    shared resources.
-
-2.  **Why is a semaphore used?**\
-    It helps coordinate tasks and prevent conflicting access to shared
-    resources.
-
-3.  **What is a binary semaphore?**\
-    A semaphore that has two possible states or values: available (1)
-    and unavailable (0).
-
-4.  **What is a counting semaphore?**\
-    A semaphore that can maintain a count of available resources.
-
-5.  **What is FreeRTOS?**\
-    FreeRTOS is a real-time operating system kernel used to run and
-    manage tasks on microcontrollers.
-
-6.  **What is a task?**\
-    A task is an independently scheduled unit of execution managed by
-    the operating system.
-
-7.  **What is mutual exclusion?**\
-    It means only one task at a time is allowed to access a shared
-    resource.
-
-8.  **What is a race condition?**\
-    It is a situation where the result depends on the unpredictable
-    timing or order of concurrent operations.
-
-9.  **What is a critical section?**\
-    It is a part of a program that accesses a shared resource and must
-    be protected from conflicting access.
-
-10. **What does `xSemaphoreCreateBinary()` do?**\
-    It creates a binary semaphore.
-
-11. **Why is `xSemaphoreGive()` used after creating the semaphore in
-    this program?**\
-    A newly created binary semaphore is initially empty, so
-    `xSemaphoreGive()` makes it available to the first task.
-
-12. **What does `xSemaphoreTake()` do?**\
-    It attempts to take the semaphore. If it is unavailable, the task
-    waits according to the specified timeout.
-
-13. **What does `portMAX_DELAY` mean here?**\
-    It means the task can wait indefinitely for the semaphore to become
-    available.
-
-14. **What does `xTaskCreate()` do?**\
-    It creates a task and adds it to the FreeRTOS scheduler.
-
-15. **What does `vTaskDelay()` do?**\
-    It suspends the current task for a specified number of ticks.
-
-16. **What is `portTICK_PERIOD_MS`?**\
-    It represents the duration of one RTOS tick in milliseconds.
-
-17. **Why do Task 1 and Task 2 use the same semaphore?**\
-    To ensure that only one task at a time accesses the Serial Monitor.
-
-18. **When should a task give the semaphore back?**\
-    After it has finished using the shared resource.
-
-19. **Does this practical use a binary or counting semaphore?**\
-    It uses a binary semaphore.
-
-20. **What is the role of `loop()` in this practical?**\
-    The manual says it is not used for the main work because FreeRTOS
-    tasks take over control.
-
-21. **What does `for(;;)` mean?**\
-    It creates an infinite loop.
-
-22. **Will the exact order of Task 1 and Task 2 output always be
-    identical?**\
-    Not necessarily. The actual order depends on task scheduling and
-    timing.
-
-## Practical 8 -- IPC Simulation Using Arduino and Serial Monitor
-
-**Title:** Demonstration of Inter-Process Communication (IPC) Simulation
-Using Arduino and Serial Monitor.
-
-1.  **What is the full form of IPC?**\
-    Inter-Process Communication.
-
-2.  **What is IPC?**\
-    IPC is a mechanism that allows processes to communicate, exchange
-    data and synchronize their actions.
-
-3.  **Why is IPC required?**\
-    It is required for data exchange, coordination and synchronization
-    between processes.
-
-4.  **Name some IPC mechanisms.**\
-    Pipes, message queues, semaphores and shared memory.
-
-5.  **Which communication method is used in this practical?**\
-    Serial communication.
-
-6.  **What is serial communication?**\
-    It is a method of transferring data one bit at a time.
-
-7.  **Who acts as the sender in this practical?**\
-    The user sending messages through the Serial Monitor.
-
-8.  **Who acts as the receiver?**\
-    Arduino, which reads and responds to the received messages.
-
-9.  **What is the baud rate used in this program?**\
-    The supplied program does not set a baud rate explicitly; it calls
-    `Serial.begin(9600)`, so the baud rate is 9600.
-
-10. **What does `Serial.available()` do?**\
-    It checks whether incoming serial data is available.
-
-11. **What does `Serial.readStringUntil('\\n')` do?**\
-    It reads incoming characters until a newline character is received.
-
-12. **What is the purpose of `trim()`?**\
-    It removes leading and trailing whitespace from a string.
-
-13. **What is the purpose of `processData()`?**\
-    It checks the received command and returns the appropriate response.
-
-14. **What happens when the user enters `hello`?**\
-    Arduino responds with `Hi there!`.
-
-15. **What happens when the user enters `time`?**\
-    Arduino responds with the elapsed milliseconds returned by
-    `millis()`.
-
-16. **What happens when the user enters `bye`?**\
-    Arduino responds with `Goodbye!`.
-
-17. **What happens when the user enters an unknown command?**\
-    Arduino responds with `Unknown command!`.
-
-18. **What does `equalsIgnoreCase()` do?**\
-    It compares two strings without considering uppercase or lowercase
-    differences.
-
-19. **What does `millis()` return?**\
-    It returns the number of milliseconds since the Arduino program
-    started.
-
-20. **Is this a real operating-system-level IPC implementation?**\
-    No. It is a simplified simulation of message exchange using Arduino
-    serial communication.
-
-21. **Does the supplied Practical 8 code create FreeRTOS tasks?**\
-    No. The code does not create FreeRTOS tasks, even though the manual
-    lists the FreeRTOS library in its requirements.
+# Experiment 1: Perceptron Algorithm Using Scikit-learn
+
+## Viva Questions and Answers
+
+**Q1. What is a Perceptron?**\
+A Perceptron is a simple artificial neural network used mainly for
+binary classification. It calculates a weighted sum of inputs and
+applies an activation function to predict a class.
+
+**Q2. What is the Iris dataset?**\
+The Iris dataset contains 150 flower records, three species and four
+numerical features: sepal length, sepal width, petal length and petal
+width.
+
+**Q3. Why does this experiment select only two classes?**\
+The basic Perceptron experiment is demonstrated as a binary
+classification problem. The code removes class 2 and keeps Setosa and
+Versicolor.
+
+**Q4. Why are only two features selected?**\
+Two features make it easier to visualize the decision boundary in a
+two-dimensional graph.
+
+**Q5. What is the role of `fit()`?**\
+`fit()` trains the Perceptron using the training features and their
+corresponding labels.
+
+**Q6. What is the role of `predict()`?**\
+`predict()` uses the trained model to predict class labels for new input
+data.
+
+**Q7. Why is feature scaling used?**\
+Feature scaling puts features on comparable scales. It can help the
+Perceptron train more effectively.
+
+**Q8. What is `StandardScaler()`?**\
+It standardizes features by subtracting the mean and dividing by the
+standard deviation.
+
+**Q9. What is `eta0`?**\
+`eta0` is the learning-rate parameter that controls the size of weight
+updates.
+
+**Q10. What is `max_iter`?**\
+It specifies the maximum number of training iterations (passes/epochs)
+over the training data.
+
+**Q11. What is a limitation of the Perceptron?**\
+A basic Perceptron can only learn a linear decision boundary and does
+not converge to a perfect solution for non-linearly separable data.
+
+**Q12. What is a decision boundary?**\
+A decision boundary is the line or surface that separates the predicted
+classes.
+
+## Python Program
+
+``` python
+from sklearn.datasets import load_iris
+from sklearn.linear_model import Perceptron
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+from sklearn.metrics import accuracy_score
+import matplotlib.pyplot as plt
+import numpy as np
+
+# Load Iris dataset and select two features
+iris = load_iris()
+X = iris.data[:, [0, 2]]
+y = iris.target
+
+# Keep only two classes: Setosa (0) and Versicolor (1)
+X = X[y != 2]
+y = y[y != 2]
+
+# Split into training and testing sets
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.3, random_state=1, stratify=y
+)
+
+# Standardize the features
+scaler = StandardScaler()
+X_train_std = scaler.fit_transform(X_train)
+X_test_std = scaler.transform(X_test)
+
+# Train the Perceptron
+model = Perceptron(max_iter=40, eta0=0.1, random_state=1)
+model.fit(X_train_std, y_train)
+
+# Predict and evaluate
+y_pred = model.predict(X_test_std)
+print("Accuracy:", accuracy_score(y_test, y_pred))
+
+# Plot decision boundary
+x_min, x_max = X_train_std[:, 0].min() - 1, X_train_std[:, 0].max() + 1
+y_min, y_max = X_train_std[:, 1].min() - 1, X_train_std[:, 1].max() + 1
+xx, yy = np.meshgrid(
+    np.arange(x_min, x_max, 0.02),
+    np.arange(y_min, y_max, 0.02)
+)
+Z = model.predict(np.c_[xx.ravel(), yy.ravel()])
+Z = Z.reshape(xx.shape)
+
+plt.contourf(xx, yy, Z, alpha=0.3)
+plt.scatter(X_train_std[:, 0], X_train_std[:, 1], c=y_train, marker='o')
+plt.scatter(X_test_std[:, 0], X_test_std[:, 1], c=y_test, marker='s')
+plt.xlabel("Standardized Sepal Length")
+plt.ylabel("Standardized Petal Length")
+plt.title("Perceptron Decision Boundary")
+plt.show()
+```
 
 ------------------------------------------------------------------------
 
-# PART B -- PROGRAM EXPLANATIONS IN SIMPLE WORDS
+# Experiment 2: Logistic Regression on Titanic Dataset
 
-## Practical 1 -- Arduino Uno, Sensors and Arduino IDE
+## Viva Questions and Answers
 
-**Important:** The supplied Practical 1 manual does not contain a
-source-code program. It is a hardware introduction and interfacing
-practical.
+**Q1. What is Logistic Regression?**\
+Logistic Regression is a supervised machine learning algorithm used for
+classification. It estimates the probability that an input belongs to a
+class.
 
-### What happens in this practical?
+**Q2. Why is Logistic Regression suitable for the Titanic experiment?**\
+The target variable `Survived` has two classes: 0 (did not survive) and
+1 (survived).
 
-1.  Install Arduino IDE on the computer.
-2.  Connect Arduino Uno to the computer using the USB cable.
-3.  Select **Tools \> Board \> Arduino Uno**.
-4.  Select the correct COM port using **Tools \> Port**.
-5.  Identify the main parts and pins of Arduino Uno.
-6.  Connect the LED, DHT11 sensor and OLED display as described in the
-    manual.
+**Q3. What is the sigmoid function?**\
+The sigmoid function converts a numerical score into a value between 0
+and 1.
 
-### Connections to remember
+**Q4. What is the sigmoid formula?**\
+`σ(z) = 1 / (1 + e^(-z))`.
 
-  Component     Arduino connection
-  ------------- ---------------------------------
-  LED anode     Pin 13 through 220-ohm resistor
-  LED cathode   GND
-  DHT11 VCC     5V
-  DHT11 GND     GND
-  DHT11 Data    Digital pin 2
-  OLED VCC      5V
-  OLED GND      GND
-  OLED SDA      A4
-  OLED SCL      A5
+**Q5. What is the target variable in this experiment?**\
+`Survived` is the target variable.
 
-### Main idea
+**Q6. What are the input features used?**\
+`Pclass`, `Sex`, `Age` and `Fare`.
 
-Arduino is the controller. It can receive information from sensors and
-control output devices such as LEDs and displays.
+**Q7. Why is the Sex column converted into numbers?**\
+Machine learning models require numerical input, so male is mapped to 0
+and female to 1.
 
-## Practical 2 -- Display "Hello" on Serial Monitor
+**Q8. What does `dropna()` do?**\
+It removes rows containing missing values in the selected columns.
 
-### Program
+**Q9. What is a confusion matrix?**\
+A confusion matrix compares actual class labels with predicted class
+labels and shows correct and incorrect predictions.
 
-``` cpp
-void setup()
-{
-    Serial.begin(9600);
-}
+**Q10. What is accuracy?**\
+Accuracy is the proportion of correct predictions out of all
+predictions.
 
-void loop()
-{
-    Serial.println("Hello");
-    delay(1000);
-}
+**Q11. What is the difference between Linear Regression and Logistic
+Regression?**\
+Linear Regression predicts continuous numerical values, whereas Logistic
+Regression is used to predict class probabilities and class labels.
+
+**Q12. Can Logistic Regression handle more than two classes?**\
+Yes. It can be extended to multiclass classification, although this
+experiment uses binary classification.
+
+## Python Program
+
+``` python
+import pandas as pd
+import numpy as np
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import accuracy_score, confusion_matrix
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+# Load Titanic dataset
+data = pd.read_csv(
+    "https://raw.githubusercontent.com/datasciencedojo/datasets/master/titanic.csv"
+)
+
+# Select required columns
+data = data[['Survived', 'Pclass', 'Sex', 'Age', 'Fare']]
+
+# Remove rows containing missing values
+data.dropna(inplace=True)
+
+# Encode categorical Sex column
+data['Sex'] = data['Sex'].map({'male': 0, 'female': 1})
+
+# Separate features and target
+X = data[['Pclass', 'Sex', 'Age', 'Fare']]
+y = data['Survived']
+
+# Split the dataset
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
+
+# Train Logistic Regression model
+model = LogisticRegression()
+model.fit(X_train, y_train)
+
+# Predict and calculate accuracy
+y_pred = model.predict(X_test)
+accuracy = accuracy_score(y_test, y_pred)
+print("Accuracy:", accuracy)
+
+# Display confusion matrix
+cm = confusion_matrix(y_test, y_pred)
+sns.heatmap(cm, annot=True, fmt='d', cmap='Blues')
+plt.xlabel('Predicted')
+plt.ylabel('Actual')
+plt.title('Confusion Matrix')
+plt.show()
 ```
-
-### Explanation in simple words
-
--   `void setup()` -- Runs only once when Arduino starts.
--   `Serial.begin(9600)` -- Starts serial communication at 9600 baud.
--   `void loop()` -- Runs repeatedly.
--   `Serial.println("Hello")` -- Prints Hello on the Serial Monitor.
--   `delay(1000)` -- Waits for one second.
-
-### Program flow
-
-1.  Arduino starts.
-2.  Serial communication is initialized.
-3.  Arduino prints `Hello`.
-4.  It waits for one second.
-5.  It prints `Hello` again.
-6.  The process repeats continuously.
-
-**Remember:** `setup()` runs once; `loop()` runs repeatedly.
-
-## Practical 3 -- LED Blinking
-
-### Program
-
-``` cpp
-void setup()
-{
-    pinMode(13, OUTPUT);
-}
-
-void loop()
-{
-    digitalWrite(13, HIGH);
-    delay(1000);
-
-    digitalWrite(13, LOW);
-    delay(1000);
-}
-```
-
-### Explanation in simple words
-
--   `pinMode(13, OUTPUT)` -- Makes pin 13 an output pin.
--   `digitalWrite(13, HIGH)` -- Turns the LED ON.
--   `delay(1000)` -- Keeps it ON for one second.
--   `digitalWrite(13, LOW)` -- Turns the LED OFF.
--   `delay(1000)` -- Keeps it OFF for one second.
-
-### Program flow
-
-1.  Configure pin 13 as OUTPUT.
-2.  Turn LED ON.
-3.  Wait one second.
-4.  Turn LED OFF.
-5.  Wait one second.
-6.  Repeat.
-
-**Remember:** HIGH = ON, LOW = OFF. One complete ON-OFF cycle takes
-about two seconds.
-
-## Practical 4 -- Push Button with LED
-
-### Program
-
-``` cpp
-int buttonPin = 2;
-int ledPin = 13;
-int buttonState = 0;
-
-void setup()
-{
-    pinMode(buttonPin, INPUT);
-    pinMode(ledPin, OUTPUT);
-}
-
-void loop()
-{
-    buttonState = digitalRead(buttonPin);
-
-    if (buttonState == HIGH)
-    {
-        digitalWrite(ledPin, HIGH);
-    }
-    else
-    {
-        digitalWrite(ledPin, LOW);
-    }
-}
-```
-
-### Explanation in simple words
-
--   `buttonPin = 2` -- The push button is connected to pin 2.
--   `ledPin = 13` -- The LED is connected to pin 13.
--   `buttonState = 0` -- Variable used to store the button state.
--   `pinMode(buttonPin, INPUT)` -- Sets pin 2 as an input.
--   `pinMode(ledPin, OUTPUT)` -- Sets pin 13 as an output.
--   `digitalRead(buttonPin)` -- Reads whether the button input is HIGH
-    or LOW.
--   `if (buttonState == HIGH)` -- Checks whether the button is pressed.
--   `digitalWrite(ledPin, HIGH)` -- Turns the LED ON.
--   `else` -- Runs when the button input is not HIGH.
--   `digitalWrite(ledPin, LOW)` -- Turns the LED OFF.
-
-### Program flow
-
-1.  Arduino reads the push button.
-2.  If the button is pressed, input becomes HIGH and LED turns ON.
-3.  If the button is released, input becomes LOW and LED turns OFF.
-4.  This check repeats continuously.
-
-### Connections to remember
-
--   Button to 5V and digital pin 2.
--   10k-ohm pull-down resistor between pin 2 and GND.
--   LED anode to pin 13 through 220-ohm resistor.
--   LED cathode to GND.
-
-**Remember:** `digitalRead()` reads an input; `digitalWrite()` controls
-an output.
-
-## Practical 5 -- OLED Display with DHT11 Sensor
-
-### Main code sections
-
-``` cpp
-#include <Wire.h>
-#include <Adafruit_GFX.h>
-#include <Adafruit_SSD1306.h>
-#include <DHT.h>
-```
-
-These lines include the libraries required for I2C communication, OLED
-graphics/display control and DHT sensor communication.
-
-``` cpp
-#define SCREEN_WIDTH 128
-#define SCREEN_HEIGHT 64
-#define OLED_RESET -1
-```
-
-These lines define the OLED screen dimensions and reset setting.
-
-``` cpp
-Adafruit_SSD1306 display(SCREEN_WIDTH, SCREEN_HEIGHT, &Wire, OLED_RESET);
-```
-
-Creates the OLED display object with a 128 × 64 resolution and I2C
-communication.
-
-``` cpp
-#define DHTPIN 2
-#define DHTTYPE DHT11
-DHT dht(DHTPIN, DHTTYPE);
-```
-
-Sets the DHT11 data pin to digital pin 2 and creates the sensor object.
-
-### Setup function
-
--   `Serial.begin(9600)` -- Starts serial communication.
--   `display.begin(..., 0x3C)` -- Initializes the OLED at I2C address
-    `0x3C`.
--   `display.clearDisplay()` -- Clears the display buffer.
--   `display.setTextSize(1)` -- Sets text size.
--   `display.setTextColor(SSD1306_WHITE)` -- Sets text color.
--   `display.setCursor(0, 0)` -- Sets the starting text position.
--   `display.println()` -- Adds text to the display buffer.
--   `display.display()` -- Shows the buffered content on the physical
-    OLED.
--   `delay(2000)` -- Displays the welcome screen for two seconds.
--   `dht.begin()` -- Initializes the DHT11 sensor.
-
-### Loop function
-
--   `dht.readTemperature()` -- Reads temperature.
--   `dht.readHumidity()` -- Reads humidity.
--   `display.clearDisplay()` -- Clears the old display content.
--   `display.setCursor(0, 0)` -- Sets the starting position.
--   `display.print()` / `display.println()` -- Adds sensor values and
-    text.
--   `display.display()` -- Updates the physical OLED screen.
--   `delay(2000)` -- Waits two seconds before the next update.
-
-### Program flow
-
-1.  Initialize the OLED.
-2.  Display a welcome message.
-3.  Initialize DHT11.
-4.  Read temperature and humidity.
-5.  Clear the previous display.
-6.  Display the latest readings.
-7.  Wait two seconds and repeat.
-
-**Remember:** SDA = A4, SCL = A5, DHT11 data = D2, OLED address =
-`0x3C`.
-
-## Practical 6 -- NTC Thermistor with 16×2 LCD
-
-### Important code sections
-
-``` cpp
-#include <LiquidCrystal.h>
-LiquidCrystal lcd(12, 11, 5, 4, 3, 2);
-```
-
--   Includes the LCD library.
--   Creates an LCD object.
--   Pin order is RS, EN, D4, D5, D6 and D7.
-
-``` cpp
-const int thermistorPin = A0;
-const int seriesResistor = 10000;
-const int nominalResistance = 10000;
-const int nominalTemperature = 25;
-const int betaCoefficient = 3950;
-const int samples = 5;
-```
-
-These variables store the thermistor input pin and the values used in
-the temperature calculation. The program takes five analog samples.
-
-### Setup function
-
-``` cpp
-lcd.begin(16, 2);
-lcd.print("Temp: ");
-delay(2000);
-```
-
--   Initializes the LCD as 16 columns and 2 rows.
--   Prints the initial text.
--   Waits two seconds.
-
-### Loop function explained
-
-``` cpp
-float average = 0;
-```
-
-Creates a variable to store the average analog reading.
-
-``` cpp
-for (int i = 0; i < samples; i++)
-{
-    average += analogRead(thermistorPin);
-    delay(10);
-}
-average /= samples;
-```
-
--   Reads the analog value five times.
--   Adds the readings.
--   Divides the total by five to get the average.
-
-``` cpp
-float resistance = seriesResistor / ((1023.0 / average) - 1);
-```
-
-Uses the averaged analog reading and series resistor value to calculate
-thermistor resistance according to the voltage-divider formula used in
-the program.
-
-### Temperature calculation
-
-``` cpp
-float steinhart;
-steinhart = resistance / nominalResistance;
-steinhart = log(steinhart);
-steinhart /= betaCoefficient;
-steinhart += 1.0 / (nominalTemperature + 273.15);
-steinhart = 1.0 / steinhart;
-steinhart -= 273.15;
-```
-
-In simple words:
-
-1.  Compare the calculated resistance with the nominal resistance.
-2.  Calculate the natural logarithm using `log()`.
-3.  Divide by the Beta coefficient.
-4.  Add the reference-temperature term.
-5.  Take the reciprocal.
-6.  Subtract 273.15 to convert Kelvin to Celsius.
-
-**Note for accuracy:** The manual calls this the Steinhart-Hart
-equation, but the code shown uses the simplified Beta-coefficient
-thermistor equation. For the practical exam, understand and explain the
-calculation as written in the code.
-
-### Display section
-
-``` cpp
-lcd.clear();
-lcd.setCursor(0, 0);
-lcd.print("Temp:");
-lcd.setCursor(6, 0);
-lcd.print(steinhart, 1);
-lcd.print(" C");
-delay(1000);
-```
-
--   Clears the LCD.
--   Places the cursor at the first row.
--   Prints `Temp:`.
--   Moves the cursor to column 6.
--   Displays temperature with one decimal place.
--   Prints the Celsius symbol as `C`.
--   Waits one second before updating again.
-
-### Connections to remember
-
-  -----------------------------------------------------------------------
-  LCD / Thermistor pin                Arduino connection
-  ----------------------------------- -----------------------------------
-  Thermistor VCC                      5V
-
-  Thermistor GND                      GND
-
-  Thermistor Analog Output            A0
-
-  LCD VSS                             GND
-
-  LCD VDD                             5V
-
-  LCD RS                              12
-
-  LCD EN                              11
-
-  LCD D4                              5
-
-  LCD D5                              4
-
-  LCD D6                              3
-
-  LCD D7                              2
-
-  LCD RW                              GND
-
-  LCD VO                              Contrast potentiometer wiper /
-                                      specified contrast connection
-  -----------------------------------------------------------------------
-
-**Remember:** NTC resistance decreases when temperature increases. LCD =
-16 columns × 2 rows.
-
-## Practical 7 -- Semaphore for Serial Monitor Access Control
-
-### Main code sections
-
-``` cpp
-#include <Arduino_FreeRTOS.h>
-#include <semphr.h>
-```
-
--   Includes the FreeRTOS library.
--   Includes semaphore functions.
-
-``` cpp
-SemaphoreHandle_t xSerialSemaphore;
-```
-
-Declares a handle used to refer to the semaphore.
-
-``` cpp
-void Task1(void *pvParameters);
-void Task2(void *pvParameters);
-```
-
-Declares the two task functions before they are used.
-
-### Setup function
-
-``` cpp
-Serial.begin(9600);
-```
-
-Starts serial communication at 9600 baud.
-
-``` cpp
-xSerialSemaphore = xSemaphoreCreateBinary();
-```
-
-Creates a binary semaphore.
-
-``` cpp
-xSemaphoreGive(xSerialSemaphore);
-```
-
-Makes the semaphore available so the first task can take it.
-
-``` cpp
-xTaskCreate(Task1, "Task 1", 128, NULL, 1, NULL);
-xTaskCreate(Task2, "Task 2", 128, NULL, 1, NULL);
-```
-
-Creates two FreeRTOS tasks named Task 1 and Task 2.
-
-### Loop function
-
-``` cpp
-void loop()
-{
-    // Not used with FreeRTOS, tasks take over control
-}
-```
-
-The practical's main work is performed by FreeRTOS tasks rather than by
-the normal Arduino loop.
-
-### Task 1 and Task 2
-
-Both tasks follow the same basic sequence:
-
-1.  Enter an infinite loop using `for(;;)`.
-2.  Try to take the semaphore using `xSemaphoreTake()`.
-3.  If the semaphore is obtained, print a message to Serial Monitor.
-4.  Wait for one second using `vTaskDelay()`.
-5.  Print that the task is done.
-6.  Give the semaphore back using `xSemaphoreGive()`.
-7.  Wait before trying again.
-
-### Important statements
-
--   `xSemaphoreTake(xSerialSemaphore, portMAX_DELAY)` -- Waits until the
-    semaphore is available.
--   `pdTRUE` -- Indicates the semaphore was successfully taken.
--   `Serial.println()` -- Prints the task's message.
--   `vTaskDelay(1000 / portTICK_PERIOD_MS)` -- Delays the task for
-    approximately one second.
--   `xSemaphoreGive()` -- Releases the semaphore so another task can use
-    the shared resource.
--   `for(;;)` -- Runs the task continuously.
-
-### Program flow
-
-Task 1 and Task 2 both request the same semaphore. Only the task that
-obtains it can print its protected messages. After it gives the
-semaphore back, another task can obtain it.
-
-**Remember:** Create = `xSemaphoreCreateBinary()`, take =
-`xSemaphoreTake()`, release = `xSemaphoreGive()`, create task =
-`xTaskCreate()`.
-
-## Practical 8 -- IPC Simulation Using Arduino and Serial Monitor
-
-### Setup function
-
-``` cpp
-void setup()
-{
-    Serial.begin(9600);
-    Serial.println("IPC Simulation Started");
-    Serial.println("Type a message and press Enter:");
-}
-```
-
--   Starts serial communication at 9600 baud.
--   Prints the IPC simulation start message.
--   Asks the user to enter a message.
-
-### Loop function
-
-``` cpp
-if (Serial.available() > 0)
-```
-
-Checks whether the user has sent any data through the Serial Monitor.
-
-``` cpp
-String receivedData = Serial.readStringUntil('\n');
-```
-
-Reads the incoming message until the Enter/newline character.
-
-``` cpp
-receivedData.trim();
-```
-
-Removes unwanted spaces from the beginning and end of the received text.
-
-``` cpp
-Serial.print("Sender (Process 1) sent: ");
-Serial.println(receivedData);
-```
-
-Displays the message received from the sender.
-
-``` cpp
-String response = processData(receivedData);
-```
-
-Sends the received message to the `processData()` function and stores
-its response.
-
-``` cpp
-Serial.print("Receiver (Process 2) responded: ");
-Serial.println(response);
-```
-
-Displays the receiver's response.
-
-``` cpp
-Serial.println("\nType next message:");
-```
-
-Asks the user to enter another message.
-
-### `processData()` function
-
-``` cpp
-String processData(String input)
-```
-
-This function receives a string and returns a string response.
-
-``` cpp
-if (input.equalsIgnoreCase("hello"))
-{
-    return "Hi there!";
-}
-```
-
-If the input is hello, it returns Hi there!.
-
-``` cpp
-else if (input.equalsIgnoreCase("time"))
-{
-    return String("Current millis: ") + millis();
-}
-```
-
-If the input is time, it returns the elapsed time in milliseconds.
-
-``` cpp
-else if (input.equalsIgnoreCase("bye"))
-{
-    return "Goodbye!";
-}
-```
-
-If the input is bye, it returns Goodbye!.
-
-``` cpp
-else
-{
-    return "Unknown command!";
-}
-```
-
-For any other command, it returns Unknown command!.
-
-### Program flow
-
-1.  Arduino starts serial communication.
-2.  User types a message in Serial Monitor.
-3.  Arduino checks whether data is available.
-4.  Arduino reads and trims the message.
-5.  Arduino passes the message to `processData()`.
-6.  The function checks the command and prepares a response.
-7.  Arduino displays the response.
-8.  The program waits for the next message.
-
-### Commands to remember
-
-  Sender input      Receiver response
-  ----------------- -----------------------
-  `hello`           `Hi there!`
-  `time`            `Current millis: ...`
-  `bye`             `Goodbye!`
-  Any other input   `Unknown command!`
-
-**Important distinction:** This practical is a simplified IPC
-simulation. The user acts as the sender and Arduino acts as the
-receiver. The supplied Practical 8 program does not create actual
-operating-system processes or FreeRTOS tasks, even though FreeRTOS is
-listed in the requirements.
 
 ------------------------------------------------------------------------
 
-# PART C -- LAST-MINUTE QUICK REVISION
+# Experiment 3: Handling Missing and Categorical Data Using Pandas and Scikit-learn
 
-## Important pins and connections
+## Viva Questions and Answers
 
-  -----------------------------------------------------------------------
-  Practical                           Important pin / connection
-  ----------------------------------- -----------------------------------
-  1                                   LED D13; DHT11 data D2; OLED SDA
-                                      A4, SCL A5
+**Q1. What are missing values?**\
+Missing values are data entries that are absent or not recorded in a
+dataset.
 
-  2                                   Serial Monitor at 9600 baud
+**Q2. How can missing values be handled?**\
+They can be removed or replaced using imputation methods such as mean,
+median or mode.
 
-  3                                   LED D13
+**Q3. What is imputation?**\
+Imputation is the process of replacing missing values with estimated or
+selected values.
 
-  4                                   Button D2; LED D13; 10k-ohm
-                                      pull-down
+**Q4. When is mean imputation used?**\
+Mean imputation is commonly used for numerical data when the mean is a
+reasonable representative value and the data is not strongly affected by
+outliers.
 
-  5                                   OLED SDA A4, SCL A5; DHT11 data D2;
-                                      I2C address 0x3C
+**Q5. When is median imputation preferred?**\
+Median imputation is often preferred for numerical data containing
+outliers or skewed distributions.
 
-  6                                   Thermistor analog output A0; LCD RS
-                                      12, EN 11, D4 5, D5 4, D6 3, D7 2
+**Q6. What is mode imputation?**\
+Mode imputation replaces missing values with the most frequently
+occurring value. It is useful for categorical data.
 
-  7                                   Serial at 9600; binary semaphore;
-                                      Task 1 and Task 2
+**Q7. What is categorical data?**\
+Categorical data represents groups or labels, such as gender, city or
+embarkation port.
 
-  8                                   Serial at 9600; sender = user;
-                                      receiver = Arduino
-  -----------------------------------------------------------------------
+**Q8. What is Label Encoding?**\
+Label Encoding assigns an integer to each category.
 
-## Important Arduino functions
+**Q9. What is One-Hot Encoding?**\
+One-Hot Encoding creates separate binary columns for categories.
 
-  Function                     Remember it as
-  ---------------------------- -------------------------------------
-  `setup()`                    Runs once
-  `loop()`                     Repeats continuously
-  `pinMode()`                  Sets pin direction
-  `digitalWrite()`             Sets output HIGH or LOW
-  `digitalRead()`              Reads digital input
-  `analogRead()`               Reads analog input
-  `delay()`                    Pauses program in milliseconds
-  `Serial.begin()`             Starts serial communication
-  `Serial.print()`             Prints without automatic new line
-  `Serial.println()`           Prints and moves to next line
-  `Serial.available()`         Checks incoming serial data
-  `Serial.readStringUntil()`   Reads serial text until a character
-  `millis()`                   Milliseconds since program started
-  `lcd.begin()`                Initializes character LCD
-  `lcd.setCursor()`            Sets LCD cursor position
-  `lcd.clear()`                Clears LCD
-  `display.display()`          Sends buffer to OLED
-  `dht.readTemperature()`      Reads temperature
-  `dht.readHumidity()`         Reads humidity
+**Q10. What is the difference between Label Encoding and One-Hot
+Encoding?**\
+Label Encoding represents categories with integer codes. One-Hot
+Encoding creates separate 0/1 columns and avoids implying an order
+between nominal categories.
 
-## One-line concepts to memorize
+**Q11. What does `SimpleImputer` do?**\
+`SimpleImputer` from Scikit-learn replaces missing values using a
+selected strategy, such as mean or most frequent.
 
--   **Arduino Uno:** Microcontroller board based on ATmega328P.
--   **GPIO:** General Purpose Input/Output.
--   **Serial communication:** Transfers data one bit at a time.
--   **Baud rate:** Serial signaling rate; these serial practicals use
-    9600.
--   **I2C:** Two-wire serial protocol using SDA and SCL.
--   **OLED:** Self-lighting display technology.
--   **DHT11:** Temperature and humidity sensor.
--   **NTC:** Resistance decreases when temperature increases.
--   **LCD RG1602A:** 16-column, 2-row character display.
--   **Semaphore:** Synchronization mechanism for controlling access to
-    shared resources.
--   **FreeRTOS:** Real-time operating system kernel for
-    microcontrollers.
--   **IPC:** Inter-Process Communication; enables processes to exchange
-    data and coordinate.
+**Q12. What does `pd.get_dummies()` do?**\
+It converts categorical columns into one-hot encoded indicator columns.
 
-## Before entering the practical exam
+**Q13. What happens if missing values are ignored?**\
+Some algorithms may fail, useful records may be lost, and analysis or
+model results may become unreliable.
 
--   [ ] Remember the aim and working principle of each practical.
--   [ ] Revise the important code statements and their functions.
--   [ ] Remember the Arduino pin connections.
--   [ ] Remember the expected output.
--   [ ] Be able to explain what happens inside `setup()` and `loop()`.
--   [ ] For Practical 7, remember semaphore create, take and give.
--   [ ] For Practical 8, remember sender, receiver and the four
-    commands.
--   [ ] Check the selected Arduino board, COM port and Serial Monitor
-    baud rate when performing the practical.
+**Q14. Does the supplied program use Scikit-learn's `OneHotEncoder`?**\
+No. Although it imports `OneHotEncoder`, the actual encoding is
+performed using Pandas `pd.get_dummies()`.
+
+## Python Program
+
+``` python
+import pandas as pd
+from sklearn.impute import SimpleImputer
+from sklearn.preprocessing import OneHotEncoder
+
+# Load Titanic dataset
+df = pd.read_csv(
+    "https://raw.githubusercontent.com/datasciencedojo/datasets/master/titanic.csv"
+)
+
+print("Initial shape:", df.shape)
+
+# Select required columns
+data = df[['Age', 'Sex', 'Embarked', 'Fare']]
+
+print("\nMissing values before handling:")
+print(data.isnull().sum())
+
+# Fill missing Age values with mean
+imputer = SimpleImputer(strategy='mean')
+data.loc[:, 'Age'] = imputer.fit_transform(data[['Age']])[:, 0]
+
+# Fill missing Embarked values with most frequent value (mode)
+imputer_mode = SimpleImputer(strategy='most_frequent')
+data.loc[:, 'Embarked'] = imputer_mode.fit_transform(
+    data[['Embarked']]
+)[:, 0]
+
+print("\nMissing values after imputation:")
+print(data.isnull().sum())
+
+# One-hot encode categorical columns using Pandas
+data_encoded = pd.get_dummies(data, columns=['Sex', 'Embarked'])
+
+print("\nFinal DataFrame after encoding:")
+print(data_encoded.head())
+```
 
 ------------------------------------------------------------------------
 
-**End of revision notes -- Embedded System Lab (7IT06).**
+# Experiment 4: Principal Component Analysis (PCA) on Smartphone Dataset
+
+## Viva Questions and Answers
+
+**Q1. What is PCA?**\
+Principal Component Analysis is an unsupervised dimensionality reduction
+technique that transforms original features into a smaller set of new
+features called principal components.
+
+**Q2. Why is PCA used?**\
+PCA reduces the number of features while retaining as much data variance
+as possible.
+
+**Q3. Is PCA supervised or unsupervised?**\
+PCA is an unsupervised learning technique because it does not require
+target labels.
+
+**Q4. What is a principal component?**\
+A principal component is a new feature formed as a linear combination of
+the original features.
+
+**Q5. Which principal component captures the maximum variance?**\
+The first principal component (PC1) captures the maximum possible
+variance.
+
+**Q6. Are principal components correlated?**\
+Principal components are orthogonal and therefore uncorrelated in the
+transformed dataset.
+
+**Q7. Why is standardization required before PCA?**\
+Features with larger numerical scales can dominate PCA. Standardization
+puts features on comparable scales.
+
+**Q8. What is explained variance ratio?**\
+It indicates the proportion of total variance represented by a principal
+component.
+
+**Q9. What is cumulative explained variance?**\
+It is the sum of explained variance ratios up to a selected principal
+component.
+
+**Q10. What does `PCA(n_components=2)` mean?**\
+It reduces the transformed dataset to two principal components.
+
+**Q11. What is the use of `fit_transform()`?**\
+It learns the PCA transformation from the data and transforms the data
+into principal-component values.
+
+**Q12. What is the use of `np.cumsum()`?**\
+It calculates cumulative sums, which are used to calculate cumulative
+explained variance.
+
+**Q13. What is dimensionality reduction?**\
+It is the process of reducing the number of input features while
+preserving useful information.
+
+**Q14. What is a limitation of PCA?**\
+PCA can lose information when components are removed, and the new
+components may be difficult to interpret.
+
+## Python Program
+
+``` python
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import seaborn as sns
+from sklearn.preprocessing import StandardScaler
+from sklearn.decomposition import PCA
+
+# Load smartphone dataset
+df = pd.read_csv("smartphone_cleaned_data.csv")
+print("Dataset Shape:", df.shape)
+
+# Select numerical columns
+numeric_df = df.select_dtypes(include=np.number).copy()
+
+# Fill missing values with median
+for column in numeric_df.columns:
+    numeric_df[column] = numeric_df[column].fillna(
+        numeric_df[column].median()
+    )
+
+# Standardize data
+scaler = StandardScaler()
+X_scaled = scaler.fit_transform(numeric_df)
+
+print("Shape of Standardized Data:")
+print(X_scaled.shape)
+
+# Apply PCA to all components
+pca = PCA()
+X_pca = pca.fit_transform(X_scaled)
+
+print("\nOriginal Shape:", X_scaled.shape)
+print("PCA Shape:", X_pca.shape)
+
+print("\nExplained Variance Ratio")
+for i, variance in enumerate(pca.explained_variance_ratio_, start=1):
+    print(f"PC{i}: {variance * 100:.2f}%")
+
+# Calculate cumulative explained variance
+cumulative_variance = np.cumsum(pca.explained_variance_ratio_)
+
+print("\nCumulative Explained Variance")
+for i, variance in enumerate(cumulative_variance, start=1):
+    print(f"PC1 to PC{i}: {variance * 100:.2f}%")
+
+# Reduce data to two principal components
+pca_2 = PCA(n_components=2)
+X_pca_2 = pca_2.fit_transform(X_scaled)
+
+print("\nTotal Variance Explained by First Two Components:")
+print(np.sum(pca_2.explained_variance_ratio_) * 100)
+
+# Create DataFrame for plotting
+pca_df = pd.DataFrame(X_pca_2, columns=["PC1", "PC2"])
+print("\nFirst Five Records")
+print(pca_df.head())
+
+# Visualize PCA results
+plt.figure(figsize=(8, 6))
+plt.scatter(pca_df["PC1"], pca_df["PC2"], alpha=0.7)
+plt.xlabel("Principal Component 1")
+plt.ylabel("Principal Component 2")
+plt.title("PCA on Smartphone Dataset")
+plt.grid(True)
+plt.show()
+```
+
+------------------------------------------------------------------------
+
+# Experiment 5: Polynomial Regression on California Housing Dataset
+
+## Viva Questions and Answers
+
+**Q1. What is Regression?**\
+Regression is a supervised machine learning technique used to predict
+continuous numerical values.
+
+**Q2. What is Polynomial Regression?**\
+Polynomial Regression models a nonlinear relationship by adding powers
+of input features, such as X² and X³.
+
+**Q3. What is the difference between Linear and Polynomial
+Regression?**\
+Linear Regression models a straight-line relationship. Polynomial
+Regression can model curved relationships by adding polynomial terms.
+
+**Q4. Is Polynomial Regression a linear model?**\
+It is nonlinear in the original input variable, but linear in its model
+coefficients.
+
+**Q5. What is the California Housing dataset?**\
+It is a dataset containing California district-level housing information
+and a target value representing median house value.
+
+**Q6. Which feature is used in this experiment?**\
+The experiment uses `MedInc` (median income) as the input feature.
+
+**Q7. What is the target variable?**\
+`MedHouseVal`, renamed as `HouseValue` in the program.
+
+**Q8. What does `PolynomialFeatures(degree=2)` do?**\
+It generates polynomial features up to degree 2. For one input feature
+X, it creates 1, X and X² by default.
+
+**Q9. What is MSE?**\
+Mean Squared Error is the average of squared differences between actual
+and predicted values. Lower MSE is generally better.
+
+**Q10. What is RMSE?**\
+Root Mean Squared Error is the square root of MSE. It is expressed in
+the same units as the target variable.
+
+**Q11. What is R² score?**\
+R² measures how much of the variation in the target is explained by the
+model. A higher value generally indicates a better fit.
+
+**Q12. What is overfitting?**\
+Overfitting occurs when a model learns training data too closely,
+including noise, and performs poorly on unseen data.
+
+**Q13. Why do we use `fit_transform()` on training data and
+`transform()` on testing data?**\
+The transformation is learned from training data and then applied
+consistently to testing data, avoiding information leakage.
+
+**Q14. Does the supplied program compare Linear Regression and
+Polynomial Regression?**\
+No. It fits Polynomial Regression only. A true comparison would also
+train a Linear Regression model on the original feature and compare
+their test metrics.
+
+## Python Program
+
+``` python
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+from sklearn.datasets import fetch_california_housing
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import PolynomialFeatures
+from sklearn.linear_model import LinearRegression
+from sklearn.metrics import mean_squared_error, r2_score
+
+# Load California Housing dataset
+housing = fetch_california_housing()
+df = pd.DataFrame(housing.data, columns=housing.feature_names)
+df['HouseValue'] = housing.target
+
+# Select input feature and target
+X = df[['MedInc']]
+y = df['HouseValue']
+
+# Split dataset
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
+
+# Generate polynomial features
+poly = PolynomialFeatures(degree=2)
+X_train_poly = poly.fit_transform(X_train)
+X_test_poly = poly.transform(X_test)
+
+# Train Linear Regression on polynomial features
+model = LinearRegression()
+model.fit(X_train_poly, y_train)
+
+# Predict
+y_pred = model.predict(X_test_poly)
+
+# Evaluate
+mse = mean_squared_error(y_test, y_pred)
+rmse = np.sqrt(mse)
+r2 = r2_score(y_test, y_pred)
+
+print("Mean Squared Error :", mse)
+print("Root Mean Squared Error :", rmse)
+print("R2 Score :", r2)
+
+# Plot actual values and polynomial regression curve
+plt.figure(figsize=(8, 5))
+plt.scatter(X_test, y_test, alpha=0.5, label='Actual Values')
+
+sorted_indices = np.argsort(X_test.values.flatten())
+
+plt.plot(
+    X_test.values.flatten()[sorted_indices],
+    y_pred[sorted_indices],
+    linewidth=2,
+    label='Polynomial Regression Curve'
+)
+
+plt.xlabel("Median Income")
+plt.ylabel("Median House Value")
+plt.title("Polynomial Regression on California Housing Dataset")
+plt.legend()
+plt.show()
+```
+
+------------------------------------------------------------------------
+
+# Experiment 6: K-Means Clustering on Iris Dataset
+
+## Viva Questions and Answers
+
+**Q1. What is K-Means clustering?**\
+K-Means is an unsupervised machine learning algorithm that groups
+similar data points into K clusters.
+
+**Q2. What does K represent?**\
+K represents the number of clusters to be created.
+
+**Q3. What is a centroid?**\
+A centroid is the centre of a cluster, calculated as the mean of the
+points assigned to that cluster.
+
+**Q4. How does K-Means work?**\
+It initializes centroids, assigns each point to the nearest centroid,
+recalculates centroids and repeats until convergence or a stopping
+condition is reached.
+
+**Q5. What is inertia?**\
+Inertia is the sum of squared distances between data points and their
+assigned cluster centroids. Lower inertia generally means more compact
+clusters.
+
+**Q6. How can we choose the optimal K?**\
+The Elbow Method plots inertia against different values of K and looks
+for the point where the decrease starts slowing down.
+
+**Q7. Is K-Means supervised or unsupervised?**\
+It is an unsupervised algorithm because it does not need class labels
+during training.
+
+**Q8. What does `labels_` return?**\
+It returns the cluster number assigned to each data point.
+
+**Q9. What is the role of `fit(X)`?**\
+It trains the K-Means model and performs clustering on the input data.
+
+**Q10. What are the limitations of K-Means?**\
+It requires K beforehand, is sensitive to outliers and feature scaling,
+and may not work well for irregularly shaped clusters.
+
+**Q11. Does K-Means use the original Iris species labels in this
+experiment?**\
+No. It uses only the four numerical features. The original labels are
+not used for clustering.
+
+**Q12. Why does the graph show only two features when clustering uses
+four?**\
+The graph is a two-dimensional visualization using sepal length and
+sepal width. The model itself is trained using all four features.
+
+## Python Program
+
+``` python
+import pandas as pd
+from sklearn.datasets import load_iris
+from sklearn.cluster import KMeans
+import matplotlib.pyplot as plt
+
+# Load dataset
+iris = load_iris()
+X = iris.data
+
+features = pd.DataFrame(X, columns=iris.feature_names)
+
+# Apply K-Means clustering
+kmeans = KMeans(n_clusters=3, random_state=42)
+kmeans.fit(X)
+
+labels = kmeans.labels_
+
+# Visualize clusters using first two features
+plt.scatter(X[:, 0], X[:, 1], c=labels, cmap='viridis')
+plt.xlabel('Sepal Length')
+plt.ylabel('Sepal Width')
+plt.title('K-Means Clustering (k=3)')
+plt.grid(True)
+plt.show()
+
+# Print inertia
+print("Inertia (Within-Cluster Sum of Squares):", kmeans.inertia_)
+```
+
+------------------------------------------------------------------------
+
+# Experiment 7: Random Forest Classifier on Nonlinear Data
+
+## Viva Questions and Answers
+
+**Q1. What is Random Forest?**\
+Random Forest is an ensemble learning algorithm that combines multiple
+Decision Trees to improve prediction performance.
+
+**Q2. What is ensemble learning?**\
+Ensemble learning combines multiple machine learning models to produce a
+final prediction.
+
+**Q3. What is bagging?**\
+Bagging trains multiple models independently on different bootstrap
+samples and combines their predictions.
+
+**Q4. What is the difference between bagging and boosting?**\
+Bagging trains models independently, while boosting trains models
+sequentially, with later models focusing on errors made by earlier
+models.
+
+**Q5. Why is Random Forest less prone to overfitting than a single
+Decision Tree?**\
+It combines predictions from multiple trees trained on different samples
+and feature subsets, reducing the influence of an individual tree.
+
+**Q6. What is `n_estimators`?**\
+It specifies the number of decision trees in the Random Forest.
+
+**Q7. What is the Moons dataset?**\
+It is a synthetic binary classification dataset containing two
+interleaving half-circle shapes.
+
+**Q8. What is nonlinear data?**\
+Nonlinear data has a class boundary that cannot be represented properly
+by a straight line.
+
+**Q9. What is majority voting?**\
+The class receiving the most votes from the decision trees becomes the
+final predicted class.
+
+**Q10. What is a decision boundary?**\
+A decision boundary is a line or region that separates different
+predicted classes.
+
+**Q11. How does Random Forest determine feature importance?**\
+It can estimate feature importance by measuring the contribution of
+features to impurity reduction across the trees. In Scikit-learn, it is
+available through `feature_importances_`.
+
+**Q12. What does `make_moons()` do?**\
+It generates a synthetic nonlinear dataset for binary classification.
+
+**Q13. What does `accuracy_score()` do?**\
+It calculates the proportion of correct predictions.
+
+**Q14. What is the difference between a Decision Tree and Random
+Forest?**\
+A Decision Tree uses one tree, whereas Random Forest combines
+predictions from multiple trees.
+
+## Python Program
+
+``` python
+from sklearn.datasets import make_moons
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import accuracy_score
+import matplotlib.pyplot as plt
+import numpy as np
+
+# Generate nonlinear data
+X, y = make_moons(
+    n_samples=300, noise=0.25, random_state=42
+)
+
+# Split the data
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.3, random_state=42
+)
+
+# Train Random Forest
+model = RandomForestClassifier(
+    n_estimators=100, random_state=42
+)
+model.fit(X_train, y_train)
+
+# Predict and evaluate
+y_pred = model.predict(X_test)
+print("Test Accuracy:", accuracy_score(y_test, y_pred))
+
+# Create grid for decision boundary
+h = 0.02
+x_min, x_max = X[:, 0].min() - 1, X[:, 0].max() + 1
+y_min, y_max = X[:, 1].min() - 1, X[:, 1].max() + 1
+
+xx, yy = np.meshgrid(
+    np.arange(x_min, x_max, h),
+    np.arange(y_min, y_max, h)
+)
+
+# Predict class for each grid point
+Z = model.predict(np.c_[xx.ravel(), yy.ravel()])
+Z = Z.reshape(xx.shape)
+
+# Plot decision boundary and data points
+plt.contourf(xx, yy, Z, alpha=0.4, cmap='coolwarm')
+plt.scatter(
+    X[:, 0], X[:, 1],
+    c=y, edgecolors='k', cmap='coolwarm'
+)
+
+plt.title("Random Forest - Moons Data")
+plt.xlabel("Feature 1")
+plt.ylabel("Feature 2")
+plt.grid(True)
+plt.show()
+```
+
+------------------------------------------------------------------------
+
+# Experiment 8: Neural Network to Classify Handwritten Digits (MNIST)
+
+## Viva Questions and Answers
+
+**Q1. What is an Artificial Neural Network (ANN)?**\
+ANN is a machine learning model inspired by the human brain. It learns
+patterns through interconnected artificial neurons.
+
+**Q2. What is MNIST?**\
+MNIST is a handwritten digit dataset containing 70,000 grayscale images
+of digits from 0 to 9.
+
+**Q3. What is the size of each MNIST image?**\
+Each image is 28 × 28 pixels.
+
+**Q4. Why do we use the Flatten layer?**\
+Flatten converts a 28 × 28 image into a one-dimensional vector
+containing 784 values.
+
+**Q5. What is the role of ReLU?**\
+ReLU introduces nonlinearity. It returns zero for negative inputs and
+the same value for positive inputs.
+
+**Q6. What is the role of Softmax?**\
+Softmax converts output scores into probabilities for the 10 digit
+classes.
+
+**Q7. Why is normalization important?**\
+It scales pixel values from 0--255 to 0--1, helping neural networks
+train more effectively.
+
+**Q8. What is one-hot encoding?**\
+It converts a class label into a vector where the correct class has
+value 1 and all other classes have value 0.
+
+**Q9. Why does the output layer have 10 neurons?**\
+Because the dataset contains 10 digit classes, from 0 to 9.
+
+**Q10. What is an epoch?**\
+One complete pass through the training dataset.
+
+**Q11. What is batch size?**\
+The number of training samples processed before the model updates its
+weights.
+
+**Q12. What is the purpose of Adam optimizer?**\
+Adam updates neural network weights to reduce the loss function.
+
+**Q13. What is categorical cross-entropy?**\
+It is a loss function commonly used for multiclass classification.
+
+**Q14. What is the purpose of `validation_split=0.1`?**\
+It reserves 10% of the training data for validation during training.
+
+**Q15. What does `np.argmax()` do?**\
+It returns the index of the highest value. Here, it identifies the
+predicted digit.
+
+**Q16. What is the difference between ANN and CNN?**\
+A basic ANN uses fully connected layers. CNN uses convolutional layers
+to learn spatial features and is commonly used for image recognition.
+
+## Python Program
+
+``` python
+import numpy as np
+import matplotlib.pyplot as plt
+from tensorflow.keras.datasets import mnist
+from tensorflow.keras.models import Sequential
+from tensorflow.keras.layers import Dense, Flatten
+from tensorflow.keras.utils import to_categorical
+
+# Load MNIST dataset
+(X_train, y_train), (X_test, y_test) = mnist.load_data()
+
+# Normalize pixel values
+X_train = X_train / 255.0
+X_test = X_test / 255.0
+
+# One-hot encode labels
+y_train = to_categorical(y_train, 10)
+y_test = to_categorical(y_test, 10)
+
+# Build ANN model
+model = Sequential()
+model.add(Flatten(input_shape=(28, 28)))
+model.add(Dense(128, activation='relu'))
+model.add(Dense(10, activation='softmax'))
+
+# Compile model
+model.compile(
+    optimizer='adam',
+    loss='categorical_crossentropy',
+    metrics=['accuracy']
+)
+
+# Train model
+model.fit(
+    X_train, y_train,
+    epochs=5,
+    batch_size=32,
+    validation_split=0.1
+)
+
+# Evaluate model
+loss, accuracy = model.evaluate(X_test, y_test)
+print(f'Test Accuracy: {accuracy:.4f}')
+
+# Predict and visualize first test image
+predictions = model.predict(X_test)
+
+plt.imshow(X_test[0], cmap='gray')
+plt.title(f'Predicted Label: {np.argmax(predictions[0])}')
+plt.show()
+```
+
+------------------------------------------------------------------------
+
+# Final Quick Revision Sheet
+
+  ----------------------------------------------------------------------------------
+  Experiment        Main Algorithm /  Dataset           Important Function
+                    Technique                           
+  ----------------- ----------------- ----------------- ----------------------------
+  1                 Perceptron        Iris              `Perceptron()`
+
+  2                 Logistic          Titanic           `LogisticRegression()`
+                    Regression                          
+
+  3                 Imputation and    Titanic           `SimpleImputer()`,
+                    Encoding                            `get_dummies()`
+
+  4                 PCA               Smartphone        `PCA()`
+
+  5                 Polynomial        California        `PolynomialFeatures()`
+                    Regression        Housing           
+
+  6                 K-Means           Iris              `KMeans()`
+                    Clustering                          
+
+  7                 Random Forest     Moons             `RandomForestClassifier()`
+
+  8                 Artificial Neural MNIST             `Sequential()`, `Dense()`
+                    Network                             
+  ----------------------------------------------------------------------------------
+
+## Important Function Differences
+
+  Function               Purpose
+  ---------------------- --------------------------------------------------
+  `fit()`                Trains or learns from data
+  `predict()`            Predicts outputs
+  `transform()`          Applies a learned transformation
+  `fit_transform()`      Learns and applies a transformation
+  `evaluate()`           Evaluates a trained neural network
+  `accuracy_score()`     Calculates classification accuracy
+  `score()`              Returns the estimator's default evaluation score
+  `train_test_split()`   Splits data into training and testing sets
+
+## Important Concepts to Remember
+
+-   **Classification:** Predicts a category or class.
+-   **Regression:** Predicts a continuous numerical value.
+-   **Clustering:** Groups similar data points.
+-   **Supervised Learning:** Learns from labelled data.
+-   **Unsupervised Learning:** Finds patterns without target labels.
+-   **Overfitting:** Model performs well on training data but poorly on
+    unseen data.
+-   **Normalization:** Scales values to a common range.
+-   **Standardization:** Transforms features to approximately zero mean
+    and unit variance.
+-   **Ensemble Learning:** Combines multiple models.
+-   **Dimensionality Reduction:** Reduces the number of features.
+
+## Last-Minute Viva Preparation
+
+1.  Know the aim and dataset of every experiment.
+2.  Be able to explain every imported library.
+3.  Understand the difference between `fit()`, `predict()` and
+    `transform()`.
+4.  Remember the important parameters and their meanings.
+5.  Be able to explain the output and evaluation metric.
+6.  Practice writing the main code without looking.
+7.  Be ready to explain why a particular algorithm is suitable for its
+    dataset.
